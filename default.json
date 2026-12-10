@@ -13,6 +13,7 @@
   "dependencyDashboardLabels": ["dependency-dashboard"],
   "prConcurrentLimit": 20,
   "prHourlyLimit": 0,
+  "rebaseWhen": "conflicted",
   "labels": ["dependencies", "renovate"],
   "vulnerabilityAlerts": { "enabled": true },
   "packageRules": [
