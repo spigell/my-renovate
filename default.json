@@ -16,6 +16,7 @@
   "rebaseWhen": "conflicted",
   "labels": ["dependencies", "renovate"],
   "vulnerabilityAlerts": { "enabled": true },
+  "lockFileMaintenance": { "enabled": true },
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
