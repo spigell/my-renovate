@@ -29,6 +29,14 @@
       "minimumReleaseAge": "7 days"
     },
     {
+      "description": "policy: Read Renovate's own releases from npm, which gives their dates, so its updates wait 7 days too: the ghcr.io image gives none, and the runner can write to every repository",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "overrideDatasource": "npm",
+      "overridePackageName": "renovate",
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "policy: Take our own packages without waiting",
       "matchPackageNames": ["spigell/**", "@spigell/**", "github.com/spigell/**"],
       "minimumReleaseAge": null
