@@ -19,10 +19,12 @@ Dependency Dashboard under "Pending Status Checks".
 - Security updates and our own packages (`spigell/*`) do not wait.
 - Container images do not wait: most registries, `ghcr.io` included, give no
   release date, and Renovate would hold their updates forever.
-- Lock file maintenance waits only where the package manager can check the age
-  itself (npm, pnpm, Yarn 4.10 or later). Yarn 1 cannot, so Renovate holds the
-  lock file maintenance of a Yarn 1 repository until someone ticks it on the
-  Dependency Dashboard. Check the age of the new versions before you do.
+- Lock file maintenance is off. It refreshes indirect packages, and only npm,
+  pnpm and Yarn 4.10 or later can check their age. Yarn 1, which the Reforge
+  repositories use, cannot, so it could bring in a package published the
+  day before. A repository whose package manager can check the age may turn it on
+  in its own `renovate.json`: `"lockFileMaintenance": { "enabled": true }`. It
+  keeps the 7 days from `default.json`.
 
 ## Validation
 
