@@ -9,18 +9,29 @@
     "group:recommended",
     "mergeConfidence:all-badges"
   ],
-  "dependencyDashboard": true,
-  "dependencyDashboardLabels": ["dependency-dashboard"],
+  "dependencyDashboard": { "enabled": true, "labels": ["dependency-dashboard"] },
   "prConcurrentLimit": 20,
   "prHourlyLimit": 0,
   "rebaseWhen": "conflicted",
   "labels": ["dependencies", "renovate"],
   "vulnerabilityAlerts": { "enabled": true },
-  "lockFileMaintenance": { "enabled": true },
+  "minimumReleaseAgePackageManagerSync": true,
+  "npm": { "minimumReleaseAge": "7 days" },
+  "lockFileMaintenance": { "enabled": true, "minimumReleaseAge": "7 days" },
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "description": "policy: Wait 7 days after a release before updating to it, so a malicious release can be found first; security updates do not wait. Container images are left out because most registries give no release date and would be held forever",
+      "matchDatasources": ["npm", "pypi", "crate", "go", "github-releases", "github-tags"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "policy: Take our own packages without waiting",
+      "matchPackageNames": ["spigell/**", "@spigell/**", "github.com/spigell/**"],
+      "minimumReleaseAge": null
     },
     {
       "description": "policy: Skip routine patch updates for language packages; keep minor, major, runtime, app, and security updates",
