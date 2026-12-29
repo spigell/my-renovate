@@ -10,6 +10,20 @@ The shared preset skips routine patch updates for language packages while
 keeping minor, major, app, runtime, and vulnerability fix updates.
 It labels Dependency Dashboard issues `dependency-dashboard`.
 
+### Waiting period
+
+An update is raised only once its release is 7 days old, so a malicious release
+has time to be found and removed. An update still waiting is listed on the
+Dependency Dashboard under "Pending Status Checks".
+
+- Security updates and our own packages (`spigell/*`) do not wait.
+- Container images do not wait: most registries, `ghcr.io` included, give no
+  release date, and Renovate would hold their updates forever.
+- Lock file maintenance waits only where the package manager can check the age
+  itself (npm, pnpm, Yarn 4.10 or later). Yarn 1 cannot, so Renovate holds the
+  lock file maintenance of a Yarn 1 repository until someone ticks it on the
+  Dependency Dashboard. Check the age of the new versions before you do.
+
 ## Validation
 
 Validate config changes with the Renovate version the runner uses
