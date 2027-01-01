@@ -9,6 +9,15 @@ Merging to `main` in my-images builds and publishes the image and starts the bui
 - A pull request counts as built only when a check run that builds each image it changes succeeded on its head commit. The GitGuardian check is not a build.
 - Brief nothing for a pull request that is not built. List it in the summary as `not built`. A failed build is a normal update task: the new version needs a code change.
 
+### The 7-day wait
+
+A new release waits 7 days before we take it, so a malicious one can be found first (the `policy:` rules in `default.json`; `neurosnap/zmx` waits 14 days). Renovate holds its own pull requests back, but it cannot stop an agent, so every task's Details say:
+
+- Never raise a version by hand to a release younger than 7 days, not even to fix a failed build. Use the newest release that is old enough, or stop and report.
+- Security fixes and our own packages (`spigell/*`) do not wait.
+
+Renovate does not wait for every source. Check the release date yourself, and leave the pull request for a later run while it is younger than 7 days, for: container images outside the `platform foundation` group (such as `rust`, `busybox` and `linuxserver/openssh-server`), the `zchee/mcp-google-service` commit and the `anki-connect` tag. When no date can be found, say so in the summary and do not hold it for that alone.
+
 ## 2. What each update rebuilds
 
 | Change in | Also rebuilds |
