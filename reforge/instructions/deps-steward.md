@@ -58,4 +58,4 @@ Order the tasks of a run from the bottom of this table to the top. Brief at most
 
 ## 5. What users of the image must know
 
-Every task's Report lists, in words a user of the image can act on, what changed for them and whether it breaks anything. Once my-images has release notes, the task writes them there in the same pull request. Never look up which repositories use an image, and never brief a change to one.
+Follow [The changelog of an image change](supplier.md#the-changelog-of-an-image-change). Copy that rule into each update task's Details, because the coder and reviewer do not read these files. Never look up which repositories use an image, and never brief a change to one.
