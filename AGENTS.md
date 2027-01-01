@@ -1,7 +1,8 @@
 # Repository Guidelines
 
-## Skills index
-- `renovate-guider` (`.agents/skills/renovate-guider/SKILL.md`): Troubleshoot and validate the central Renovate runner in `my-renovate`, including the shared `renovate.json`, custom regex managers, Dependency Dashboard states, and runner permissions.
+## Agent instructions
+Plain files under `reforge/instructions/` ([index](reforge/instructions/README.md)). Nothing loads them automatically: read the one that fits the change.
+- [renovate-guider](reforge/instructions/renovate-guider.md): Troubleshoot and validate the central Renovate runner in `my-renovate`, including the shared `renovate.json`, custom regex managers, Dependency Dashboard states, and runner permissions.
 
 ## Repository scope
 - This repository owns the central Renovate GitHub Action workflow for the `spigell` account.

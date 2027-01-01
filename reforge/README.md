@@ -54,6 +54,8 @@ repository.
   repositories. Ideas from other areas wait for the operator's Accept, so the
   operator decides what Renovate tracks; the `idea-refiner` entry
   (every 10 minutes) turns accepted ideas into preset tasks on this repository.
+- `instructions/`: agent procedures as plain files, which the `toolchain` area's
+  notes point to. Seed sync ignores them.
 - `roles/renovate-pin-reviewer.yaml`: reviews one pin from upstream evidence
   and edits only that rule.
 - `roles/renovate-updater.yaml`: the coder of a Renovate update task. It ends

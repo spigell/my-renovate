@@ -1,12 +1,7 @@
----
-name: renovate-guider
-description: Troubleshoot and validate the central Renovate runner in my-renovate, including the shared renovate.json, custom regex managers, Dependency Dashboard states, and runner permissions.
----
-
 # Renovate Guider (Central Configuration)
 
 ## Purpose
-This skill provides procedural knowledge for maintaining, troubleshooting, and locally testing the central Renovate execution flow and shared configuration rules housed in the `my-renovate` repository.
+This file provides procedural knowledge for maintaining, troubleshooting, and locally testing the central Renovate execution flow and shared configuration rules housed in the `my-renovate` repository.
 
 ## Instructions
 

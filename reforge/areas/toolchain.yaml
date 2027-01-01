@@ -34,7 +34,7 @@ context:
     Repositories call spigell/my-shared-workflows at @main, so a merge there reaches every caller at once.
     The area never deploys: image pins in other repositories and every rollout belong to their own areas and the operator.
     A change to reforge/ in spigell/my-renovate reaches the registry through seed sync after merge; never upsert it by hand.
-    Read first: each repository's AGENTS.md.
+    Read first: the AGENTS.md of each repository the change touches, then the file in its reforge/instructions/ that fits the change (reforge/instructions/README.md is the index). These are plain files, not skills: nothing loads them for you, so name the file in the Context of every task you draft.
 schedules:
   - id: idea-refiner
     # Every 10 minutes: a fire with no open ideas creates no task (skipped_no_ideas).
@@ -179,7 +179,7 @@ schedules:
                   - { role: coder, presets: [default] }
                   - { role: reviewer, presets: [reviewer] }
           details: |
-            The area's repositories: spigell/my-renovate (the shared Renovate config default.json and presets/, the central runner in .github/workflows/, and reforge/), spigell/my-images (the container images and their publish workflows) and spigell/my-shared-workflows (the reusable workflows and composite actions). Agent instructions also live in each repository's .agents/skills/. reforge/roles/ of spigell/my-renovate holds renovate-updater and renovate-pin-reviewer, which every area's deps-steward runs: a change there reaches every area.
+            The area's repositories: spigell/my-renovate (the shared Renovate config default.json and presets/, the central runner in .github/workflows/, and reforge/), spigell/my-images (the container images and their publish workflows) and spigell/my-shared-workflows (the reusable workflows and composite actions). Agent instructions also live in each repository's reforge/instructions/, as plain files the area notes point to. reforge/roles/ of spigell/my-renovate holds renovate-updater and renovate-pin-reviewer, which every area's deps-steward runs: a change there reaches every area.
             This area replaces the `renovate` area (operator, 2027-01-01). reforge/areas/renovate.yaml stays until the operator's later migration steps move the other areas to toolchain and remove it: never brief a change to it or to another area's entries.
             This entry's allow.messages is [operator] only, and kaizen's too: the operator has not yet decided on ideas to the area or handoffs between its entries. Send no idea and no handoff. Work too big for kaizen is a question to the operator. Keep small work in your state note and do not fire kaizen, which is fired only for a handoff. Put dependency and security findings in the reason of the deps-steward or security-guard fire. deps-steward is disabled until spigell/my-images builds its pull requests: do not fire it while it is disabled.
             Operator decisions of 2027-01-01, not migrations to brief: the idea-refiner's allow.roles [coder, reviewer, researcher], housekeeping at 20 */6 * * *, deps-steward disabled and its allow.messages [operator, toolchain] (toolchain is its Renovate area), and the allow.messages of kaizen and of this entry. List them under Target model gaps with the reason "operator decision"; change one only after an Approve to your question.
