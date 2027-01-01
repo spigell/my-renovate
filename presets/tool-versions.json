@@ -10,7 +10,7 @@
       "allowedVersions": "<=2.16.0"
     },
     {
-      "description": "No reason was recorded when this Helm limit was added in my-images; source: https://github.com/spigell/my-images/commit/068d38ec83e27ca44c52326152f63da7b8b9aa76; review after: 2027-02-01",
+      "description": "No reason was recorded when this Helm limit was added in my-images; source: https://github.com/spigell/my-images/commit/7dbda3cbec0949ce25c02193c98caf40fd34d8bb; review after: 2027-02-01",
       "matchDepNames": [
         "helm/helm"
       ],
@@ -24,7 +24,7 @@
       "allowedVersions": "<=2.31.1"
     },
     {
-      "description": "No reason was recorded when this Google Cloud SDK limit was added in my-images; source: https://github.com/spigell/my-images/commit/068d38ec83e27ca44c52326152f63da7b8b9aa76; review after: 2027-02-01",
+      "description": "No reason was recorded when this Google Cloud SDK limit was added in my-images; source: https://github.com/spigell/my-images/commit/7dbda3cbec0949ce25c02193c98caf40fd34d8bb; review after: 2027-02-01",
       "matchDepNames": [
         "google-cloud-sdk"
       ],
@@ -52,7 +52,7 @@
       "allowedVersions": "<=0.7.0"
     },
     {
-      "description": "mcp-proxy releases can change its runtime behavior, so the operator asks for each upgrade; source: https://github.com/spigell/my-images/commit/f6630fc651c7536903741b61efae99b48e5e1e25; review after: 2027-02-01",
+      "description": "mcp-proxy releases can change its runtime behavior, so the operator asks for each upgrade; source: https://github.com/spigell/my-images/commit/298012645cf33eb1875c2197ceac9cdbe4944548; review after: 2027-02-01",
       "matchDepNames": [
         "sparfenyuk/mcp-proxy",
         "ghcr.io/sparfenyuk/mcp-proxy"
