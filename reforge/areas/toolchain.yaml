@@ -12,9 +12,9 @@
 #
 # The entries copy the owner role's target model (my-reforge-tasks
 # reforge/roles/owner.yaml). Where they differ, the operator decided so on
-# 2027-01-01: no entry may send another area an idea or a handoff to another
-# entry yet, and the idea-refiner drafts only coder, reviewer and researcher
-# steps. No lane lists a sender in ideas.accept_from, so every idea from
+# 2027-01-01: the area is a supplier, so no entry sends another area an idea;
+# no entry hands work to another entry yet; and the idea-refiner drafts only
+# coder, reviewer and researcher steps. No lane lists a sender in ideas.accept_from, so every idea from
 # another area waits for the operator's Accept. The area deploys nothing. Each
 # entry acts only inside its own allow.repos.
 id: toolchain
@@ -27,7 +27,9 @@ context:
     Every pin (a packageRule with allowedVersions or enabled: false, except rules whose description starts with "policy:") keeps "<reason>; source: <URL>; review after: YYYY-MM-DD" in its description. An account-wide pin in default.json needs explicit operator approval.
     A Renovate config change is done when `npm run validate` passes in spigell/my-renovate: the strict validator at the runner's pinned renovate-version. Never brief an unpinned or self-chosen validator version.
     Nothing a task does may apply a Pulumi stack, change the RENOVATE_REPOSITORIES secret or raise the scheduled LOG_LEVEL of the Renovate workflow. Say so in Stop if when a change needs one.
-    spigell/my-work-agents uses these images but belongs to another workspace: this area never edits it. Before retiring or renaming an image, or removing a tool from one, ask the operator whether the schukh side uses it. On 2027-01-01 it referenced universal-workbench, debug-sre-workbench, codex-workbench, agy-workbench, claude-code-workbench, openssh-server, tenv-workbench, ansible-mcp-server, claude-cache-keeper and aws-mcp-server.
+    The area is a supplier (operator, 2027-01-01): it publishes images, presets and workflows with clear versions and release notes, and never tracks, messages or edits the repositories that use them. Each of those takes an update through its own Renovate pull request and adapts its own code. Never make a task depend on knowing who uses an image.
+    What an image change owes its users: a version of its own for every build, rebuilds on a new base included, and a release note that marks a breaking change (a removed tool, a renamed path, a changed default or user). spigell/my-images has neither yet: rebuilds reuse <version>-latest and there are no release notes. Until an idea adds them, name a breaking change in the task's Report.
+    Retire an image by announcing it in its release note and then stopping its builds. Its published versions stay in the registry, so nothing that uses them breaks; deleting published versions needs explicit operator approval.
     spigell/my-images publishes before review: a push to any branch outside renovate/** that touches an image's paths builds it, pushes its <version>-<sha> and <version>-latest tags and dispatches the downstream builds. Until that is fixed, say in a task's Context that pushing the branch publishes.
     Repositories call spigell/my-shared-workflows at @main, so a merge there reaches every caller at once.
     The area never deploys: image pins in other repositories and every rollout belong to their own areas and the operator.

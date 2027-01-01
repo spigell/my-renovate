@@ -30,14 +30,20 @@ repository.
   | `security-guard` | `50 4 */3 * *` UTC | yes | none |
   | `kaizen` | `0 9 * * *` UTC | yes | `operator` |
 
-  The operator has not yet decided on handoffs between the entries or on ideas
-  to other areas, so none are allowed. Work too big for kaizen is a question
-  to the operator. Ideas from other areas wait for the operator's Accept. The
+  The area is a supplier (operator, 2027-01-01): it publishes images, presets
+  and workflows with clear versions and release notes, and does not track,
+  message or edit the repositories that use them. Each of those takes an
+  update through its own Renovate pull request, and its own area adapts the
+  code. A retired image stops being built, and its published versions stay.
+  my-images does not yet give each build its own version or write release
+  notes; that is work for the area's first ideas.
+
+  The operator has not yet decided on handoffs between the entries, so none
+  are allowed. Work too big for kaizen is a question to the operator. Ideas from other areas wait for the operator's Accept. The
   owner may fire `kaizen`, `deps-steward` and `security-guard`.
   `deps-steward` stays off until my-images builds its Renovate pull requests:
   its publish workflows ignore `renovate/**` and none runs on `pull_request`,
-  so an update task would merge an unbuilt image. The area deploys nothing,
-  and it never edits spigell/my-work-agents, which uses its images.
+  so an update task would merge an unbuilt image. The area deploys nothing.
 - `areas/renovate.yaml`: the `renovate` area, being replaced by `toolchain`
   and kept unchanged until the other areas move, scoped to this repository's
   shared config (`default.json`, `presets/`). A dependency steward adopts only
