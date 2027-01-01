@@ -27,6 +27,16 @@ Dependency Dashboard under "Pending Status Checks".
   in its own `renovate.json`: `"lockFileMaintenance": { "enabled": true }`. It
   keeps the 7 days from `default.json`.
 
+### Versions of our own images
+
+An image of spigell/my-images with ordered builds has tags such as
+`1.6.4-r164`: the upstream version and a build number that only grows. A rule in
+`default.json` lists these images, so that Renovate orders the builds, moves a
+`1.5.19-latest` pin to the new form on its own, and never goes back to `-latest`.
+The pull request shows the GitHub release of that build, which holds our
+changelog. agy is the first image; the others follow when their workflow
+publishes the build number.
+
 ## Validation
 
 Validate config changes with the Renovate version the runner uses
