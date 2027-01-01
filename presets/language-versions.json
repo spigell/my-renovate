@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The Node.js and Go versions of our images and CI. Opt-in: a repository that sets one of them extends this preset. The limits are patterns, because a range such as <27 never matches an image tag with a suffix (26.15.1-bookworm-slim) and would stop its updates.",
+  "packageRules": [
+    {
+      "description": "policy: Operator sets the Node.js major for our images and CI",
+      "matchDepNames": [
+        "node"
+      ],
+      "allowedVersions": "/^v?26(?:[.-]|$)/"
+    },
+    {
+      "description": "policy: Operator sets the Go minor for our images and CI",
+      "matchDepNames": [
+        "go",
+        "golang"
+      ],
+      "matchManagers": [
+        "!gomod"
+      ],
+      "allowedVersions": "/^(?:go)?1\\.27(?:[.-]|$)/"
+    }
+  ]
+}

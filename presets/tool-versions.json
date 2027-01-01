@@ -1,7 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Version limits for the tools in our images. Opt-in: a repository that installs these tools extends this preset, so each limit is set once.",
+  "description": "Version limits for the tools our images and CI install. Opt-in: a repository that sets one of these versions extends this preset, so each limit is set once.",
   "packageRules": [
+    {
+      "description": "policy: Operator sets the golangci-lint version, so images and CI report the same findings",
+      "matchDepNames": [
+        "golangci/golangci-lint"
+      ],
+      "allowedVersions": "<=2.16.0"
+    },
     {
       "description": "No reason was recorded when this Helm limit was added in my-images; source: https://github.com/spigell/my-images/commit/068d38ec83e27ca44c52326152f63da7b8b9aa76; review after: 2027-02-01",
       "matchDepNames": [
