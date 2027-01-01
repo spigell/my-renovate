@@ -6,9 +6,8 @@
 # toolchain`); the managed area-toolchain-idea-refiner schedule turns them into
 # tasks.
 #
-# Approved by the operator on 2027-01-01 to replace the minimal renovate area
-# (reforge/areas/renovate.yaml). Both areas exist until the other areas'
-# entries send to toolchain instead of renovate and renovate.yaml is removed.
+# Approved by the operator on 2027-01-01. It replaced the minimal renovate
+# area, whose seed was removed with the change that added this one.
 #
 # The entries copy the owner role's target model (my-reforge-tasks
 # reforge/roles/owner.yaml). Where they differ, the operator decided so on
@@ -172,7 +171,7 @@ schedules:
                   - { role: reviewer, presets: [reviewer] }
           details: |
             The area's repositories: spigell/my-renovate (the shared Renovate config default.json and presets/, the central runner in .github/workflows/, and reforge/), spigell/my-images (the container images and their publish workflows) and spigell/my-shared-workflows (the reusable workflows and composite actions). Agent instructions also live in each repository's reforge/instructions/, as plain files the area notes point to. reforge/roles/ of spigell/my-renovate holds renovate-updater and renovate-pin-reviewer, which every area's deps-steward runs: a change there reaches every area.
-            This area replaces the `renovate` area (operator, 2027-01-01). reforge/areas/renovate.yaml stays until the operator's later migration steps move the other areas to toolchain and remove it: never brief a change to it or to another area's entries.
+            This area replaced the `renovate` area (operator, 2027-01-01). Never brief a change to another area's entries.
             This entry's allow.messages is [operator] only, and kaizen's too: the operator has not yet decided on ideas to the area or handoffs between its entries. Send no idea and no handoff. Work too big for kaizen is a question to the operator. Keep small work in your state note and do not fire kaizen, which is fired only for a handoff. Put dependency and security findings in the reason of the deps-steward or security-guard fire. deps-steward is disabled until spigell/my-images builds its pull requests: do not fire it while it is disabled.
             Operator decisions of 2027-01-01, not migrations to brief: the idea-refiner's allow.roles [coder, reviewer, researcher], housekeeping at 20 */6 * * *, deps-steward disabled and its allow.messages [operator, toolchain] (toolchain is its Renovate area), and the allow.messages of kaizen and of this entry. List them under Target model gaps with the reason "operator decision"; change one only after an Approve to your question.
             Report title: "Toolchain, <the window's last day, YYYY-MM-DD>".

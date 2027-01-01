@@ -1,7 +1,6 @@
 # Reforge definitions for Renovate and the toolchain
 
-The `toolchain` area, the `renovate` area it replaces, and the
-Renovate-specific reforge roles. This directory is the source of truth; the
+The `toolchain` area and the Renovate-specific reforge roles. This directory is the source of truth; the
 reforge task registry holds the live copies.
 
 Each area looks after its own repositories' dependencies. The reforge area's
@@ -14,12 +13,8 @@ repository.
 - `areas/toolchain.yaml`: the `toolchain` area, approved by the operator on
   2027-01-01. It covers spigell/my-renovate (the shared Renovate config, the
   central runner and `reforge/`), spigell/my-images (the container images) and
-  spigell/my-shared-workflows (the reusable workflows), and it replaces the
-  `renovate` area below. The migration has three steps: this seed, then the
-  other areas' entries send to `toolchain` instead of `renovate`, then
-  `areas/renovate.yaml` is removed and the area deleted by hand (seed sync
-  never deletes rows; my-reforge-tasks `docs/proposals/areas.md` "Controls
-  and storage").
+  spigell/my-shared-workflows (the reusable workflows), and it replaced the
+  `renovate` area on 2027-01-01.
 
   | Entry | Cron | Enabled | `allow.messages` |
   | --- | --- | --- | --- |
@@ -39,21 +34,17 @@ repository.
   notes; that is work for the area's first ideas.
 
   The operator has not yet decided on handoffs between the entries, so none
-  are allowed. Work too big for kaizen is a question to the operator. Ideas from other areas wait for the operator's Accept. The
-  owner may fire `kaizen`, `deps-steward` and `security-guard`.
+  are allowed. Work too big for kaizen is a question to the operator.
+  Ideas from other areas wait for the operator's Accept. The owner may fire `kaizen`, `deps-steward` and `security-guard`.
   `deps-steward` stays off until my-images builds its Renovate pull requests:
   its publish workflows ignore `renovate/**` and none runs on `pull_request`,
   so an update task would merge an unbuilt image. The area deploys nothing.
-- `areas/renovate.yaml`: the `renovate` area, being replaced by `toolchain`
-  and kept unchanged until the other areas move, scoped to this repository's
-  shared config (`default.json`, `presets/`). A dependency steward adopts only
-  new dependencies: a built-in manager needs nothing, a form an opt-in preset
+  Shared presets for other areas: a dependency steward adopts only new
+  dependencies. A built-in manager needs nothing, a form an opt-in preset
   already reads gets a `# renovate:` comment and the preset in `extends`, and
-  any other form comes here as an idea asking for a shared, annotation-driven
-  preset. Stewards never write custom managers or regexes in their own
-  repositories. Ideas from other areas wait for the operator's Accept, so the
-  operator decides what Renovate tracks; the `idea-refiner` entry
-  (every 10 minutes) turns accepted ideas into preset tasks on this repository.
+  any other form comes to this area as an idea asking for a shared,
+  annotation-driven preset. Stewards never write custom managers or regexes in
+  their own repositories.
 - `instructions/`: agent procedures as plain files, which the `toolchain` area's
   notes point to. Seed sync ignores them.
 - `roles/renovate-pin-reviewer.yaml`: reviews one pin from upstream evidence
@@ -65,7 +56,8 @@ repository.
 
 The `renovate-onboarding`, `renovate-deps` and `renovate-pins` schedules and
 the old guest `renovate` area were removed on 2026-10-20 (#69); the area came
-back on 2026-10-24 scoped to this repository. The `renovate-onboarder` and
+back on 2026-10-24 scoped to this repository, and `toolchain` replaced it on
+2027-01-01. The `renovate-onboarder` and
 `renovate-applier` roles, used only by the onboarding schedule, were removed
 with this change.
 
