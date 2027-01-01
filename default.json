@@ -72,13 +72,15 @@
       "enabled": false
     },
     {
+      "description": "policy: Keep Python below 3.14. A pattern, because a range never matches an image tag with a suffix (3.13.18-slim) and would stop its updates",
       "matchPackageNames": ["python"],
-      "allowedVersions": "< 3.14.0",
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-3])(?:[.-]|$)/",
       "automerge": false
     },
     {
+      "description": "policy: Keep Ubuntu on 24.04 LTS, in images and GitHub runners. A pattern, because a range misses tags such as 24.04.2-noble",
       "matchPackageNames": ["ubuntu"],
-      "allowedVersions": "<25"
+      "allowedVersions": "/^24\\.04(?:[.-]|$)/"
     },
     {
       "description": "Keep the Pulumi CLI, workbench image and core SDKs (Go, npm, Python) on the manually approved version 3.267.0, already merged in pulumi-talos-cluster; source: https://github.com/spigell/pulumi-talos-cluster/pull/63; review after: 2027-01-10",
