@@ -241,6 +241,7 @@ schedules:
               hours: 168
           details: |
             Key prefix: toolchain-deps-steward. Ideas go to the toolchain area. Renovate area (shared presets): toolchain.
+            Read reforge/instructions/deps-steward.md in this checkout in full before part 2. It holds the rules for image updates in spigell/my-images: which pull requests may be briefed, their order, the image's version and the rules of each Renovate group. Where it is stricter than the role, follow it. If it is missing, brief nothing for spigell/my-images and say so in the summary.
             The area's own dependencies: the agent CLI versions, base images and tools spigell/my-images pins, the Renovate runner version (renovate-version in .github/workflows/renovate.yaml) in spigell/my-renovate, and the actions spigell/my-shared-workflows uses.
             Release pins (never briefed): the account-wide Pulumi cap in spigell/my-renovate default.json, which the operator reviews (my-renovate #85).
       agents: { preset: default }

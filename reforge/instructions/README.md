@@ -4,6 +4,7 @@ Procedures for agents working on this repository. The `toolchain` area's notes (
 
 | File | Read it to |
 | --- | --- |
+| [deps-steward.md](deps-steward.md) | Handle image updates in spigell/my-images (the `deps-steward` entry) |
 | [renovate-guider.md](renovate-guider.md) | Troubleshoot or validate the central Renovate runner: the shared config, custom regex managers, Dependency Dashboard states and runner permissions |
 
 These files are agent instructions, not documentation: change them by the same rules as the area's step details. Keep each rule in one place only. spigell/my-images and spigell/my-shared-workflows keep their own files in the same folder.

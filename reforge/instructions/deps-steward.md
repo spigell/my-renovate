@@ -1,0 +1,49 @@
+# Image updates in spigell/my-images
+
+Read by the `toolchain` area's `deps-steward` entry. It adds to the `deps-steward` role for pull requests in spigell/my-images; the role's own procedure covers the rest. The coder and the reviewer of a task do not read this file, so copy the rules that apply into the task's Details.
+
+## 1. Only built pull requests
+
+Merging to `main` in my-images builds and publishes the image and starts the builds that depend on it. That is expected here and is not a deploy: nothing runs the new image until another repository takes it.
+
+- A pull request counts as built only when a check run that builds each image it changes succeeded on its head commit. The GitGuardian check is not a build.
+- Brief nothing for a pull request that is not built. List it in the summary as `not built`. A failed build is a normal update task: the new version needs a code change.
+
+## 2. What each update rebuilds
+
+| Change in | Also rebuilds |
+| --- | --- |
+| `zmx-binary/` | `universal-workbench` and everything below it, `openssh-server` |
+| `universal-workbench-docker/` | `debug-sre-workbench` and everything below it, and the agent, tenv, Ansible, AWS, Tavily, Google and NotebookLM images |
+| `debug-sre-workbench-docker/` | `pulumi-workbench`, `pulumi-talos-cluster-workbench`, `openssh-server` |
+| `agent-usage-proxy/` | `claude-code-workbench`, `codex-workbench`, `agy-workbench` |
+| `openai-codex-docker/`, `google-gemini-docker/` | their GitHub runner images |
+| any other image | nothing |
+
+The `repository_dispatch` types in `.github/workflows/` are the source of this table. When they differ, follow the workflows and name the difference in the summary.
+
+Order the tasks of a run from the bottom of this table to the top. Brief at most one update of `zmx-binary` or `universal-workbench` a run, as its last task, and none while an earlier one is open or its dependent builds are still running or failed.
+
+## 3. The image's version
+
+- **Images that copy an upstream version** (the agent CLIs, `pulumi-workbench` and most MCP servers): the version is written in the publish workflow and in the Dockerfile, and Renovate changes both. Done when both match.
+- **Images with their own version** (`universal-workbench`, `debug-sre-workbench`, `tenv-workbench`, `aws-mcp-server`, `mcp-google-service`): Renovate changes the tools but not the image's version. The task must raise it in the publish workflow and, where the Dockerfile has one (`UNIVERSAL_WORKBENCH_VERSION`, `TENV_WORKBENCH_VERSION`), there too. Patch when users will not notice, minor for a new tool or a bundled minor update, major for a removed tool, a bundled major update, or a changed path, user, default or entrypoint. An image's own README wins: `aws-mcp-server` changes its version only when its runtime contract or packaging changes, and keeps the version in its Dockerfile label too.
+- Tools pinned in several images move together: `kubectl` in debug-sre and pulumi, `k9s` in debug-sre and pulumi-talos-cluster, Node in universal-workbench, `agent-usage-proxy` and `claude-cache-keeper`.
+
+## 4. Rules by Renovate group
+
+| Group | What to do |
+| --- | --- |
+| `hot-agent-workbenches` (Claude Code and its sandbox runtime, Codex, agy) | Read the release notes of every version in the range, not only the last. Name changes to flags, output format, login, config files, defaults and sandboxing. Check them against the defaults the image ships, such as `openai-codex-docker/config/config.toml`, and against `agent-usage-proxy` |
+| `platform foundation` | A `universal-workbench` update (section 2 order, section 3 version). It also touches smaller images. When it makes `universal-workbench` a new major, ask the operator before briefing it |
+| `debug-sre-workbench` | Name the Kubernetes and Talos server versions the new `kubectl` and `talosctl` support |
+| `infra-workbenches` | `tenv-workbench` and the Pulumi images. The Pulumi CLI is a release pin: leave it out |
+| `aws-mcp-server` and the single MCP servers | Name removed or renamed tools, options and environment variables. Done when includes starting the server with the image's own start command |
+| `neurosnap/zmx` | A `zmx-binary` update (section 2 order) |
+| `abandoned-agent-workbenches` (Qwen, Gemini, Jules, spec-kit) | Brief nothing until the operator decides which of these images to retire. spec-kit is installed in `universal-workbench`, so this group rebuilds everything |
+
+`mcp-proxy` and `mcp-shell` are held back in `renovate.json` and upgraded only on the operator's request.
+
+## 5. What users of the image must know
+
+Every task's Report lists, in words a user of the image can act on, what changed for them and whether it breaks anything. Once my-images has release notes, the task writes them there in the same pull request. Never look up which repositories use an image, and never brief a change to one.
