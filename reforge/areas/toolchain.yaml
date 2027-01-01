@@ -22,19 +22,11 @@ title: Toolchain
 description: "The shared build and dependency tooling of the spigell account: the shared Renovate config every repository extends, the central Renovate runner and the Renovate reforge roles (my-renovate), the container images and their publish workflows (my-images), and the reusable GitHub workflows and composite actions (my-shared-workflows)."
 context:
   notes: |
-    This area replaces the `renovate` area; both exist until the other areas send to toolchain.
-    Renovate presets in spigell/my-renovate presets/ are opt-in and annotation-driven: a repository extends `github>spigell/my-renovate//presets/<name>` and puts `# renovate: datasource=<datasource> depName=<name>` beside the version, never a regex of its own. A rule or manager in default.json reaches every repository: draft one only when the accepted idea asks for it, and say so in the task's Context. Another repository's own renovate.json belongs to that repository's area.
-    Every pin (a packageRule with allowedVersions or enabled: false, except rules whose description starts with "policy:") keeps "<reason>; source: <URL>; review after: YYYY-MM-DD" in its description. An account-wide pin in default.json needs explicit operator approval.
-    A Renovate config change is done when `npm run validate` passes in spigell/my-renovate: the strict validator at the runner's pinned renovate-version. Never brief an unpinned or self-chosen validator version.
-    Nothing a task does may apply a Pulumi stack, change the RENOVATE_REPOSITORIES secret or raise the scheduled LOG_LEVEL of the Renovate workflow. Say so in Stop if when a change needs one.
-    The area is a supplier (operator, 2027-01-01): it publishes images, presets and workflows with clear versions and release notes, and never tracks, messages or edits the repositories that use them. Each of those takes an update through its own Renovate pull request and adapts its own code. Never make a task depend on knowing who uses an image.
-    What an image change owes its users: a version of its own for every build, rebuilds on a new base included, and a release note that marks a breaking change (a removed tool, a renamed path, a changed default or user). spigell/my-images has neither yet: rebuilds reuse <version>-latest and there are no release notes. Until an idea adds them, name a breaking change in the task's Report.
-    Retire an image by announcing it in its release note and then stopping its builds. Its published versions stay in the registry, so nothing that uses them breaks; deleting published versions needs explicit operator approval.
-    spigell/my-images publishes before review: a push to any branch outside renovate/** that touches an image's paths builds it, pushes its <version>-<sha> and <version>-latest tags and dispatches the downstream builds. Until that is fixed, say in a task's Context that pushing the branch publishes.
-    Repositories call spigell/my-shared-workflows at @main, so a merge there reaches every caller at once.
-    The area never deploys: image pins in other repositories and every rollout belong to their own areas and the operator.
-    A change to reforge/ in spigell/my-renovate reaches the registry through seed sync after merge; never upsert it by hand.
-    Read first: the AGENTS.md of each repository the change touches, then the file in its reforge/instructions/ that fits the change (reforge/instructions/README.md is the index). These are plain files, not skills: nothing loads them for you, so name the file in the Context of every task you draft.
+    The area is a supplier: it publishes images, presets and workflows, and never tracks, messages or edits the repositories that use them. Read reforge/instructions/supplier.md of spigell/my-renovate before changing, renaming or retiring anything they use.
+    What a merge reaches: a rule in spigell/my-renovate default.json, every repository; spigell/my-shared-workflows, every caller at once (@main). In spigell/my-images even a push to a branch outside renovate/** publishes the image and its -latest tag before review. Say so in the task's Context.
+    Ask the operator first for an account-wide pin in default.json or deleting a published image version.
+    Never deploy, apply a Pulumi stack, change the RENOVATE_REPOSITORIES secret or raise the scheduled LOG_LEVEL of the Renovate workflow. Say so in Stop if when a change could need one.
+    Read first: the AGENTS.md of each repository the change touches, then the file in its reforge/instructions/ that fits (README.md there is the index). Nothing loads these files for you: name the one that applies in the Context of every task you draft.
 schedules:
   - id: idea-refiner
     # Every 10 minutes: a fire with no open ideas creates no task (skipped_no_ideas).
