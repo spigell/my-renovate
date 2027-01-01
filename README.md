@@ -102,3 +102,26 @@ Sets the shared Talos and Kubernetes versions (`allowedVersions` with
 - **Multi-minor upgrades:** A cluster upgrades one minor version at a time, so
   a cluster that is more than one minor version behind must be upgraded in
   steps by hand.
+
+### `language-versions`
+
+Node.js 26 and Go 1.27 for our images and CI. Renovate still updates both
+within that line. A `go` directive in `go.mod` is not covered: it stays the
+project's own choice. The limits are patterns and not ranges, because a range
+never matches an image tag with a suffix, such as `26.15.1-bookworm-slim`.
+
+### `tool-versions`
+
+Version limits for the tools our images and CI install.
+
+- **golangci-lint** is set by several repositories and raised only by the
+  operator.
+- **Helm, werf, the Google Cloud SDK, commitlint, yamllint, mcp-shell and
+  mcp-proxy** are tools of the images. Each limit names why it exists and when
+  to review it.
+
+Add `"github>spigell/my-renovate//presets/language-versions.json"` or
+`"github>spigell/my-renovate//presets/tool-versions.json"` to `extends` in a
+repository that sets one of these versions. To raise a limit, change its value
+in the preset. Renovate then opens a pull request in each repository that
+extends it and is behind.
