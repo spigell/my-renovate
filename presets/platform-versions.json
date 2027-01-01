@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Talos and Kubernetes platform versions for our own clusters and the tools that manage them. Opt-in only: public projects such as pulumi-talos-cluster must not extend this preset.",
+  "packageRules": [
+    {
+      "description": "policy: Operator sets the Talos version for our clusters and their tools",
+      "matchPackageNames": [
+        "siderolabs/talos",
+        "ghcr.io/siderolabs/installer",
+        "ghcr.io/siderolabs/installer-base",
+        "ghcr.io/siderolabs/talos",
+        "ghcr.io/siderolabs/talosctl",
+        "/^factory\\.talos\\.dev\\/(?:[a-z0-9-]+-)?installer\\//"
+      ],
+      "allowedVersions": "<=1.15.0",
+      "automerge": false
+    },
+    {
+      "description": "policy: Operator sets the Kubernetes version for our clusters and their tools",
+      "matchPackageNames": [
+        "kubernetes/kubernetes",
+        "ghcr.io/siderolabs/kubelet",
+        "registry.k8s.io/kubectl",
+        "registry.k8s.io/kube-apiserver",
+        "registry.k8s.io/kube-controller-manager",
+        "registry.k8s.io/kube-scheduler",
+        "registry.k8s.io/kube-proxy"
+      ],
+      "allowedVersions": "<=1.37.2",
+      "automerge": false
+    }
+  ]
+}

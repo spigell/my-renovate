@@ -9,17 +9,37 @@
     "group:recommended",
     "mergeConfidence:all-badges"
   ],
-  "dependencyDashboard": true,
-  "dependencyDashboardLabels": ["dependency-dashboard"],
+  "dependencyDashboard": { "enabled": true, "labels": ["dependency-dashboard"] },
   "prConcurrentLimit": 20,
   "prHourlyLimit": 0,
   "rebaseWhen": "conflicted",
   "labels": ["dependencies", "renovate"],
   "vulnerabilityAlerts": { "enabled": true },
+  "minimumReleaseAgePackageManagerSync": true,
+  "npm": { "minimumReleaseAge": "7 days" },
+  "lockFileMaintenance": { "enabled": false, "minimumReleaseAge": "7 days" },
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "description": "policy: Wait 7 days after a release before updating to it, so a malicious release can be found first; security updates do not wait. Container images are left out because most registries give no release date and would be held forever",
+      "matchDatasources": ["npm", "pypi", "crate", "go", "github-releases", "github-tags"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "policy: Read Renovate's own releases from npm, which gives their dates, so its updates wait 7 days too: the ghcr.io image gives none, and the runner can write to every repository",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "overrideDatasource": "npm",
+      "overridePackageName": "renovate",
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "policy: Take our own packages without waiting",
+      "matchPackageNames": ["spigell/**", "@spigell/**", "github.com/spigell/**"],
+      "minimumReleaseAge": null
     },
     {
       "description": "policy: Skip routine patch updates for language packages; keep minor, major, runtime, app, and security updates",
@@ -52,16 +72,24 @@
       "enabled": false
     },
     {
+      "description": "policy: Our images with ordered builds: <version>-r<number> is newer than <version>-latest and than a lower number, so Renovate moves a -latest pin to it and sees every rebuild. Commit tags are ignored. Add an image here once its workflow publishes -r tags",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/spigell/agy-workbench", "ghcr.io/spigell/claude-code-workbench"],
+      "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?:latest|r(?<build>\\d+))$"
+    },
+    {
+      "description": "policy: Keep Python below 3.14. A pattern, because a range never matches an image tag with a suffix (3.13.18-slim) and would stop its updates",
       "matchPackageNames": ["python"],
-      "allowedVersions": "< 3.14.0",
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-3])(?:[.-]|$)/",
       "automerge": false
     },
     {
+      "description": "policy: Keep Ubuntu on 24.04 LTS, in images and GitHub runners. A pattern, because a range misses tags such as 24.04.2-noble",
       "matchPackageNames": ["ubuntu"],
-      "allowedVersions": "<25"
+      "allowedVersions": "/^24\\.04(?:[.-]|$)/"
     },
     {
-      "description": "Keep the Pulumi CLI, workbench image and core SDKs (Go, npm, Python) on the manually approved version 3.267.0, already merged in pulumi-talos-cluster; source: https://github.com/spigell/pulumi-talos-cluster/pull/63; review after: 2026-11-02",
+      "description": "Keep the Pulumi CLI, workbench image and core SDKs (Go, npm, Python) on the manually approved version 3.267.0, already merged in pulumi-talos-cluster; source: https://github.com/spigell/pulumi-talos-cluster/pull/63; review after: 2027-01-10",
       "matchDepNames": [
         "pulumi/pulumi",
         "@pulumi/pulumi",

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Version limits for the tools our images and CI install. Opt-in: a repository that sets one of these versions extends this preset, so each limit is set once.",
+  "packageRules": [
+    {
+      "description": "policy: Operator sets the golangci-lint version, so images and CI report the same findings",
+      "matchDepNames": [
+        "golangci/golangci-lint"
+      ],
+      "allowedVersions": "<=2.16.0"
+    },
+    {
+      "description": "No reason was recorded when this Helm limit was added in my-images; source: https://github.com/spigell/my-images/commit/7dbda3cbec0949ce25c02193c98caf40fd34d8bb; review after: 2027-02-01",
+      "matchDepNames": [
+        "helm/helm"
+      ],
+      "allowedVersions": "<=3.19.5"
+    },
+    {
+      "description": "No reason was recorded when this werf limit was added in my-images; source: https://github.com/spigell/my-images/commit/25b62352dc2ba36728c52f30702ad4d1b5cdd7d6; review after: 2027-02-01",
+      "matchDepNames": [
+        "werf/werf"
+      ],
+      "allowedVersions": "<=2.31.1"
+    },
+    {
+      "description": "No reason was recorded when this Google Cloud SDK limit was added in my-images; source: https://github.com/spigell/my-images/commit/7dbda3cbec0949ce25c02193c98caf40fd34d8bb; review after: 2027-02-01",
+      "matchDepNames": [
+        "google-cloud-sdk"
+      ],
+      "allowedVersions": "<=581.0.0"
+    },
+    {
+      "description": "No reason was recorded when this commitlint limit was added in my-images; source: https://github.com/spigell/my-images/commit/e52d4b7669ba5d7cc6a9a133693776bab6f249b0; review after: 2027-02-01",
+      "matchDepNames": [
+        "@commitlint/cli"
+      ],
+      "allowedVersions": "<=19.5.0"
+    },
+    {
+      "description": "No reason was recorded when this yamllint limit was added in my-images; source: https://github.com/spigell/my-images/commit/e52d4b7669ba5d7cc6a9a133693776bab6f249b0; review after: 2027-02-01",
+      "matchDepNames": [
+        "yamllint"
+      ],
+      "allowedVersions": "<=1.35.1"
+    },
+    {
+      "description": "The upgrade to 1.x is planned in my-images #455; source: https://github.com/spigell/my-images/commit/032b6316b5ab13bfcdfa754c205c18df96ab1829; review after: 2027-02-01",
+      "matchDepNames": [
+        "sonirico/mcp-shell"
+      ],
+      "allowedVersions": "<=0.7.0"
+    },
+    {
+      "description": "mcp-proxy releases can change its runtime behavior, so the operator asks for each upgrade; source: https://github.com/spigell/my-images/commit/298012645cf33eb1875c2197ceac9cdbe4944548; review after: 2027-02-01",
+      "matchDepNames": [
+        "sparfenyuk/mcp-proxy",
+        "ghcr.io/sparfenyuk/mcp-proxy"
+      ],
+      "allowedVersions": "<=0.12.0"
+    }
+  ]
+}
