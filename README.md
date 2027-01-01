@@ -102,3 +102,12 @@ Sets the shared Talos and Kubernetes versions (`allowedVersions` with
 - **Multi-minor upgrades:** A cluster upgrades one minor version at a time, so
   a cluster that is more than one minor version behind must be upgraded in
   steps by hand.
+
+### `tool-versions`
+
+Version limits for the tools in our images: Helm, werf, the Google Cloud SDK,
+commitlint, yamllint, mcp-shell and mcp-proxy. Add
+`"github>spigell/my-renovate//presets/tool-versions.json"` to `extends` in a
+repository that installs them. Each limit names why it exists and when to
+review it. To raise one, change its value here; Renovate then opens a pull
+request in each repository that extends the preset.
