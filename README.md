@@ -85,3 +85,20 @@ updating a Git reference and its commit digest together.
 Adds a regex manager for version keys in YAML files under `.github/workflows`
 and `.github/actions`. Keys such as `tool_version` and `cli-version` are
 supported when the value includes a `renovate:` annotation.
+
+### `platform-versions`
+
+Sets the shared Talos and Kubernetes versions (`allowedVersions` with
+`automerge: false`) for our own clusters and the tools that manage them. Add
+`"github>spigell/my-renovate//presets/platform-versions.json"` to `extends`.
+
+- **Intended repositories:** `my-talos-homelab`, `my-talos-hcloud`, and
+  `my-images`.
+- **Do not use in:** `pulumi-talos-cluster` or any other public library. Public
+  projects extend `default.json` and follow upstream versions for all users.
+- **Raising a version:** Only the operator changes the version values in
+  `presets/platform-versions.json`. Once merged, Renovate opens a pull request
+  in each opted-in repository that is behind.
+- **Multi-minor upgrades:** A cluster upgrades one minor version at a time, so
+  a cluster that is more than one minor version behind must be upgraded in
+  steps by hand.
