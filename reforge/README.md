@@ -1,17 +1,45 @@
-# Reforge definitions for Renovate
+# Reforge definitions for Renovate and the toolchain
 
-The `renovate` area and the Renovate-specific reforge roles. This directory is
-the source of truth; the reforge task registry holds the live copies.
+The `toolchain` area, the `renovate` area it replaces, and the
+Renovate-specific reforge roles. This directory is the source of truth; the
+reforge task registry holds the live copies.
 
-This repository runs no reforge schedules of its own: each area looks after its
-own repositories' dependencies. The reforge area's `deps-steward` entry
-(spigell/my-reforge-tasks `docs/area-deps.md`) runs `renovate-updater` and
-`renovate-pin-reviewer` for the reforge repositories: it lands their Renovate
+Each area looks after its own repositories' dependencies. The reforge area's
+`deps-steward` entry (spigell/my-reforge-tasks `docs/area-deps.md`) runs
+`renovate-updater` and `renovate-pin-reviewer` for the reforge repositories: it lands their Renovate
 PRs that need code (majors, red minor and patch updates) and reviews their due
 `renovate.json` pins. Renovate itself keeps running as the central job in this
 repository.
 
-- `areas/renovate.yaml`: the `renovate` area, scoped to this repository's
+- `areas/toolchain.yaml`: the `toolchain` area, approved by the operator on
+  2027-01-01. It covers spigell/my-renovate (the shared Renovate config, the
+  central runner and `reforge/`), spigell/my-images (the container images) and
+  spigell/my-shared-workflows (the reusable workflows), and it replaces the
+  `renovate` area below. The migration has three steps: this seed, then the
+  other areas' entries send to `toolchain` instead of `renovate`, then
+  `areas/renovate.yaml` is removed and the area deleted by hand (seed sync
+  never deletes rows; my-reforge-tasks `docs/proposals/areas.md` "Controls
+  and storage").
+
+  | Entry | Cron | Enabled | `allow.messages` |
+  | --- | --- | --- | --- |
+  | `idea-refiner` | `*/10 * * * *` UTC | yes | `toolchain` |
+  | `housekeeping` | `20 */6 * * *` UTC | yes | `operator` |
+  | `owner` | `0 7 * * *` Asia/Bangkok | yes | `operator` |
+  | `deps-steward` | `0 5 * * *` UTC | no | `operator`, `toolchain` |
+  | `security-guard` | `50 4 */3 * *` UTC | yes | none |
+  | `kaizen` | `0 9 * * *` UTC | yes | `operator` |
+
+  The operator has not yet decided on handoffs between the entries or on ideas
+  to other areas, so none are allowed. Work too big for kaizen is a question
+  to the operator. Ideas from other areas wait for the operator's Accept. The
+  owner may fire `kaizen`, `deps-steward` and `security-guard`.
+  `deps-steward` stays off until my-images builds its Renovate pull requests:
+  its publish workflows ignore `renovate/**` and none runs on `pull_request`,
+  so an update task would merge an unbuilt image. The area deploys nothing,
+  and it never edits spigell/my-work-agents, which uses its images.
+- `areas/renovate.yaml`: the `renovate` area, being replaced by `toolchain`
+  and kept unchanged until the other areas move, scoped to this repository's
   shared config (`default.json`, `presets/`). A dependency steward adopts only
   new dependencies: a built-in manager needs nothing, a form an opt-in preset
   already reads gets a `# renovate:` comment and the preset in `extends`, and

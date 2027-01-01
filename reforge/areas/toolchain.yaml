@@ -1,0 +1,330 @@
+# The toolchain area (my-reforge-tasks docs/proposals/areas.md): the shared
+# build and dependency tooling of the spigell account. spigell/my-renovate
+# (the shared Renovate config and the central runner), spigell/my-images (the
+# container images) and spigell/my-shared-workflows (the reusable GitHub
+# workflows). Work arrives as idea messages (`task-admin message send --to
+# toolchain`); the managed area-toolchain-idea-refiner schedule turns them into
+# tasks.
+#
+# Approved by the operator on 2027-01-01 to replace the minimal renovate area
+# (reforge/areas/renovate.yaml). Both areas exist until the other areas'
+# entries send to toolchain instead of renovate and renovate.yaml is removed.
+#
+# The entries copy the owner role's target model (my-reforge-tasks
+# reforge/roles/owner.yaml). Where they differ, the operator decided so on
+# 2027-01-01: no entry may send another area an idea or a handoff to another
+# entry yet, and the idea-refiner drafts only coder, reviewer and researcher
+# steps. No lane lists a sender in ideas.accept_from, so every idea from
+# another area waits for the operator's Accept. The area deploys nothing. Each
+# entry acts only inside its own allow.repos.
+id: toolchain
+title: Toolchain
+description: "The shared build and dependency tooling of the spigell account: the shared Renovate config every repository extends, the central Renovate runner and the Renovate reforge roles (my-renovate), the container images and their publish workflows (my-images), and the reusable GitHub workflows and composite actions (my-shared-workflows)."
+context:
+  notes: |
+    This area replaces the `renovate` area; both exist until the other areas send to toolchain.
+    Renovate presets in spigell/my-renovate presets/ are opt-in and annotation-driven: a repository extends `github>spigell/my-renovate//presets/<name>` and puts `# renovate: datasource=<datasource> depName=<name>` beside the version, never a regex of its own. A rule or manager in default.json reaches every repository: draft one only when the accepted idea asks for it, and say so in the task's Context. Another repository's own renovate.json belongs to that repository's area.
+    Every pin (a packageRule with allowedVersions or enabled: false, except rules whose description starts with "policy:") keeps "<reason>; source: <URL>; review after: YYYY-MM-DD" in its description. An account-wide pin in default.json needs explicit operator approval.
+    A Renovate config change is done when `npm run validate` passes in spigell/my-renovate: the strict validator at the runner's pinned renovate-version. Never brief an unpinned or self-chosen validator version.
+    Nothing a task does may apply a Pulumi stack, change the RENOVATE_REPOSITORIES secret or raise the scheduled LOG_LEVEL of the Renovate workflow. Say so in Stop if when a change needs one.
+    spigell/my-work-agents uses these images but belongs to another workspace: this area never edits it. Before retiring or renaming an image, or removing a tool from one, ask the operator whether the schukh side uses it. On 2027-01-01 it referenced universal-workbench, debug-sre-workbench, codex-workbench, agy-workbench, claude-code-workbench, openssh-server, tenv-workbench, ansible-mcp-server, claude-cache-keeper and aws-mcp-server.
+    spigell/my-images publishes before review: a push to any branch outside renovate/** that touches an image's paths builds it, pushes its <version>-<sha> and <version>-latest tags and dispatches the downstream builds. Until that is fixed, say in a task's Context that pushing the branch publishes.
+    Repositories call spigell/my-shared-workflows at @main, so a merge there reaches every caller at once.
+    The area never deploys: image pins in other repositories and every rollout belong to their own areas and the operator.
+    A change to reforge/ in spigell/my-renovate reaches the registry through seed sync after merge; never upsert it by hand.
+    Read first: each repository's AGENTS.md.
+schedules:
+  - id: idea-refiner
+    # Every 10 minutes: a fire with no open ideas creates no task (skipped_no_ideas).
+    cron: '*/10 * * * *'
+    timezone: UTC
+    enabled: true
+    auto_queue: true
+    allow:
+      repos:
+        - spigell/my-renovate
+        - spigell/my-images
+        - spigell/my-shared-workflows
+      agents:
+        - codex
+        - agy
+        - claude-main
+        - claude-secondary
+      roles:
+        - coder
+        - reviewer
+        - researcher
+      # Only the area itself: a later phase goes back to it as an idea that
+      # waits for the operator's Accept.
+      messages: [toolchain]
+    template:
+      repo: spigell/my-renovate
+      branch: main
+      additionalRepos:
+        - repo: spigell/my-images
+        - repo: spigell/my-shared-workflows
+      workspace: isolated
+      delivery: none
+      steps:
+        # The idea-refiner role carries its ideas context and the refining
+        # procedure.
+        - id: refine
+          role: idea-refiner
+          context: [decision_memory]
+          details: |
+            The idea's work may span the area's repositories (spigell/my-renovate, spigell/my-images, spigell/my-shared-workflows).
+            A shared preset asked for by another area's dependency steward goes in spigell/my-renovate presets/: extend a preset that fits the version form the idea names, else add a preset file whose description names what it reads. Use the narrowest file pattern, and in Done when show the matchStrings against the annotated lines the idea quotes. The Report names the extends entry and the exact comment layout, for the requesting area to adopt; this area never edits that repository.
+      agents: { preset: hard }
+      skill_sets:
+        - reforge
+        - renovate
+      kind: chore
+      priority: low
+      goal: Refine open toolchain ideas into draft tasks, questions, deferrals or drop proposals
+
+  - id: housekeeping
+    cron: '20 */6 * * *'
+    timezone: UTC
+    enabled: true
+    # Must stay true: the debrief waits for the brief's debug tasks, and drafts
+    # never become terminal (auto_queue false with wait_for is rejected).
+    auto_queue: true
+    allow:
+      # Also the scope of the attention context and of every debug and fix task.
+      repos:
+        - spigell/my-renovate
+        - spigell/my-images
+        - spigell/my-shared-workflows
+      agents:
+        - codex
+        - agy
+        - claude-main
+        - claude-secondary
+      roles:
+        - housekeeper-brief
+        - housekeeper-debrief
+        - task-debugger
+        - coder
+        - reviewer
+      messages: [operator]
+    template:
+      repo: spigell/my-renovate
+      branch: main
+      workspace: isolated
+      delivery: none
+      steps:
+        - id: brief
+          role: housekeeper-brief
+        - id: debrief
+          role: housekeeper-debrief
+          wait_for:
+            until: terminal
+            tasks_from: [brief]
+            timeout_hours: 6
+      agents: { preset: default }
+      kind: chore
+      priority: low
+      goal: Triage failed and blocked toolchain tasks into operator questions, debugging the ones the evidence does not explain
+
+  - id: owner
+    # Daily. The owner role (my-reforge-tasks reforge/roles/owner.yaml, which
+    # holds the procedure, the target model and its limits) keeps other
+    # agents' instructions true, adds and migrates entries within this entry's
+    # allow, and reports the day.
+    cron: '0 7 * * *'
+    timezone: Asia/Bangkok
+    enabled: true
+    auto_queue: true
+    allow:
+      # Also the scope of its activity context.
+      repos:
+        - spigell/my-renovate
+        - spigell/my-images
+        - spigell/my-shared-workflows
+      agents:
+        - codex
+        - agy
+        - claude-main
+        - claude-secondary
+      roles:
+        - owner
+        - coder
+        - reviewer
+      # operator only: questions and the report. The operator has not yet
+      # decided on ideas to the area or handoffs to its entries (2027-01-01).
+      messages: [operator]
+      # What its schedule_runs may fire (the owner role): the dependency and
+      # security entries on evidence, and kaizen once a handoff is allowed.
+      schedules:
+        - area-toolchain-kaizen
+        - area-toolchain-deps-steward
+        - area-toolchain-security-guard
+    template:
+      repo: spigell/my-renovate
+      branch: main
+      workspace: isolated
+      delivery: none
+      steps:
+        - id: own
+          role: owner
+          templates:
+            task:
+              change-pr:
+                dedupe: { cooldown_hours: 24 }
+                kind: [docs, chore, fix, feat, refactor]
+                priority: [low]
+                steps:
+                  - { role: coder, presets: [default] }
+                  - { role: reviewer, presets: [reviewer] }
+          details: |
+            The area's repositories: spigell/my-renovate (the shared Renovate config default.json and presets/, the central runner in .github/workflows/, and reforge/), spigell/my-images (the container images and their publish workflows) and spigell/my-shared-workflows (the reusable workflows and composite actions). Agent instructions also live in each repository's .agents/skills/. reforge/roles/ of spigell/my-renovate holds renovate-updater and renovate-pin-reviewer, which every area's deps-steward runs: a change there reaches every area.
+            This area replaces the `renovate` area (operator, 2027-01-01). reforge/areas/renovate.yaml stays until the operator's later migration steps move the other areas to toolchain and remove it: never brief a change to it or to another area's entries.
+            This entry's allow.messages is [operator] only, and kaizen's too: the operator has not yet decided on ideas to the area or handoffs between its entries. Send no idea and no handoff. Work too big for kaizen is a question to the operator. Keep small work in your state note and do not fire kaizen, which is fired only for a handoff. Put dependency and security findings in the reason of the deps-steward or security-guard fire. deps-steward is disabled until spigell/my-images builds its pull requests: do not fire it while it is disabled.
+            Operator decisions of 2027-01-01, not migrations to brief: the idea-refiner's allow.roles [coder, reviewer, researcher], housekeeping at 20 */6 * * *, deps-steward disabled and its allow.messages [operator, toolchain] (toolchain is its Renovate area), and the allow.messages of kaizen and of this entry. List them under Target model gaps with the reason "operator decision"; change one only after an Approve to your question.
+            Report title: "Toolchain, <the window's last day, YYYY-MM-DD>".
+            Question format, to the operator: messages: [{"to": "operator", "kind": "question", "title": "<one line>", "body": "<the question and its evidence; for a change requiring approval, name the exact file and before/after text or value>", "options": ["<2 to 4 short answers, up to 40 characters each; [\"Approve\", \"Decline\"] for a change requiring approval; leave options out for a free answer>"], "key": "toolchain-owner:<short-slug>"}]
+
+            Tasks use template_id change-pr: key "toolchain-owner:<short-slug>", whose slug is also the branch slug; repo spigell/my-renovate, spigell/my-images or spigell/my-shared-workflows; a one-line goal. Details: Context with the finding or notice and its evidence (file:line plus the run summary, task, PR or message; for an approved change, include the operator question key, full body and Approve answer from activity.messages.sent), and for spigell/my-images that pushing the branch publishes (area notes); Scope the smallest change that fixes it, one concern only: (a) without an approval question, AGENTS.md and agent instruction files, and in area and role files only step `details` and role `instructions`, or one new or migrated entry under the owner role's entry rule (spell out the entry's allow and its role in Scope), never the owner entry; or (b) after an Approve in activity.messages.sent to your `toolchain-owner:<short-slug>` question, exactly the file and before/after change named in that question, which may change any agent instructions (including the owner role and entry), MCP servers or permissions such as allow, mcp_servers and skill_sets, but never deploys, image pins or infrastructure; Done when the repository's own checks from its AGENTS.md pass, with offline `task-admin seed validate .` for a reforge/ change; Report what changed and why, and that a change under reforge/ applies on merge through seed sync; Stop if it needs any change outside that scope (docs, README.md and CHANGELOG.md included), any change to the owner role or entry or any allow, mcp_servers or skill_sets not explicitly named in the approved operator question in Context, an allow wider than Scope names, a design decision, code, a Renovate config rule, an image or a workflow.
+      agents: { preset: hard }
+      kind: chore
+      priority: low
+      goal: Review the toolchain area's day, fix the agent instructions and entries the runs show are wrong or missing, and report it
+
+  # Dependencies daily and security every 3 days (my-reforge-tasks docs/area-deps.md).
+  # Pause or resume one with
+  # task-admin area set --area toolchain --schedule <id> --enabled true|false.
+  - id: deps-steward
+    cron: '0 5 * * *'
+    timezone: UTC
+    # Off until spigell/my-images builds its Renovate pull requests: every
+    # publish workflow there ignores pushes to renovate/** and none runs on
+    # pull_request, so those pull requests have no build check, and the
+    # steward's update tasks would merge unbuilt images. Turn it on once pull
+    # requests there are built.
+    enabled: false
+    auto_queue: true
+    allow:
+      repos:
+        - spigell/my-renovate
+        - spigell/my-images
+        - spigell/my-shared-workflows
+      agents:
+        - codex
+        - agy
+        - claude-main
+        - claude-secondary
+      roles:
+        - deps-steward
+        - renovate-updater
+        - renovate-pin-reviewer
+        - coder
+        - reviewer
+      # operator: pin questions. toolchain: upgrade deadlines and shared
+      # presets (this area is the Renovate area), as ideas that wait for the
+      # operator's Accept.
+      messages: [operator, toolchain]
+    template:
+      repo: spigell/my-renovate
+      branch: main
+      additionalRepos:
+        - repo: spigell/my-images
+        - repo: spigell/my-shared-workflows
+      workspace: isolated
+      delivery: none
+      steps:
+        - id: steward
+          role: deps-steward
+          context_params:
+            activity:
+              hours: 168
+          details: |
+            Key prefix: toolchain-deps-steward. Ideas go to the toolchain area. Renovate area (shared presets): toolchain.
+            The area's own dependencies: the agent CLI versions, base images and tools spigell/my-images pins, the Renovate runner version (renovate-version in .github/workflows/renovate.yaml) in spigell/my-renovate, and the actions spigell/my-shared-workflows uses.
+            Release pins (never briefed): the account-wide Pulumi cap in spigell/my-renovate default.json, which the operator reviews (my-renovate #85).
+      agents: { preset: default }
+      kind: chore
+      priority: low
+      goal: Look after the toolchain repositories' dependencies - land the Renovate updates that need code, keep their Renovate pins right, adopt new dependencies, and raise upgrade deadlines
+
+  - id: security-guard
+    cron: '50 4 */3 * *'
+    timezone: UTC
+    enabled: true
+    auto_queue: true
+    allow:
+      repos:
+        - spigell/my-renovate
+        - spigell/my-images
+        - spigell/my-shared-workflows
+      agents:
+        - codex
+        - agy
+        - claude-main
+        - claude-secondary
+      roles:
+        - security-guard
+        - coder
+        - reviewer
+    template:
+      repo: spigell/my-renovate
+      branch: main
+      additionalRepos:
+        - repo: spigell/my-images
+        - repo: spigell/my-shared-workflows
+      workspace: isolated
+      delivery: none
+      steps:
+        - id: guard
+          role: security-guard
+          details: |
+            Key prefix: toolchain-security-guard.
+            Review window: the pull requests merged in the last 72 hours.
+      agents: { preset: default }
+      kind: chore
+      priority: low
+      goal: Audit the toolchain repositories' dependencies and recent merges for security problems
+
+  - id: kaizen
+    cron: '0 9 * * *'
+    timezone: UTC
+    enabled: true
+    auto_queue: true
+    allow:
+      repos:
+        - spigell/my-renovate
+        - spigell/my-images
+        - spigell/my-shared-workflows
+      agents:
+        - codex
+        - agy
+        - claude-main
+        - claude-secondary
+      roles:
+        - kaizen
+        - coder
+        - reviewer
+      # operator only (2027-01-01): anything bigger than small work is a
+      # question to the operator, not an idea.
+      messages: [operator]
+    template:
+      repo: spigell/my-renovate
+      branch: main
+      additionalRepos:
+        - repo: spigell/my-images
+        - repo: spigell/my-shared-workflows
+      workspace: isolated
+      delivery: none
+      steps:
+        - id: improve
+          role: kaizen
+          details: |
+            Key prefix: toolchain-kaizen:.
+            The area's repositories: spigell/my-renovate, spigell/my-images, spigell/my-shared-workflows.
+            This entry's allow.messages is [operator] only: the operator has not yet decided on ideas to the area or handoffs to the owner. Send no idea and no handoff. Work that is not small, and any decision between options, is a question to the operator in the format below. Agent-instruction issues you find stay in your state note.
+            Question format, to the operator: messages: [{"to": "operator", "kind": "question", "title": "<one line>", "body": "<the question and its file:line and run/task/PR evidence>", "options": ["<2 to 4 short answers; leave out for a free answer>"], "key": "toolchain-kaizen:<stable-short-slug>"}]
+
+            Tasks use template_id change-pr: key "toolchain-kaizen:<short-slug>", whose slug is also the branch slug; repo spigell/my-renovate, spigell/my-images or spigell/my-shared-workflows; a one-line goal. Done when: the changed repository's own checks from its AGENTS.md pass; in spigell/my-renovate run `npm run validate` for a Renovate config change and offline `task-admin seed validate .` for a reforge/ change. A task in spigell/my-images says in its Context that pushing its branch publishes the images it touches (area notes).
+      agents: { preset: hard }
+      kind: chore
+      priority: low
+      goal: Brief the small fixes the runs point to, and ask the operator about anything bigger
