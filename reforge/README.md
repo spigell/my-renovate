@@ -18,7 +18,7 @@ repository.
 
   | Entry | Cron | Enabled | `allow.messages` |
   | --- | --- | --- | --- |
-  | `issue-refiner` | `5 * * * *` UTC | yes | none |
+  | `issue-refiner` | `5 * * * *` UTC | no | none |
   | `idea-refiner` | `*/10 * * * *` UTC | no | none |
   | `housekeeping` | `20 */6 * * *` UTC | yes | `operator` |
   | `owner` | `0 7 * * *` Asia/Bangkok | yes | `operator`, `toolchain/kaizen`, `toolchain/deps-steward`, `toolchain/security-guard` |
@@ -34,13 +34,11 @@ repository.
   my-images does not yet give each build its own version or write release
   notes; that is work for the area's first issues.
 
-  **Giving it work.** Open an issue in one of the three repositories, put it on
-  the Tech Board with Area `toolchain`, assign it to `ik-gemini-bot` and move it
-  to Next. `issue-refiner` turns it into a task, sub-issues or a question, and
-  the last pull request closes it. Unassign the bot or move the card back to
-  Inbox or Backlog to take it back (my-reforge-tasks
-  `docs/proposals/github-issue-intake.md`). For work one entry covers, send that
-  entry a focus.
+  **Giving it work.** For work one entry covers, send that entry a focus. Other
+  work is a GitHub issue in one of the three repositories, on the Tech Board
+  with Area `toolchain`, assigned to `ik-gemini-bot` and in Next. Issues wait
+  there for now: `issue-refiner` is off, and the area's generalist will take
+  them (my-reforge-tasks #758 and `docs/proposals/github-issue-intake.md`).
 
   The area uses no ideas, because they are being removed (my-reforge-tasks
   #758). `idea-refiner` stays, switched off, only because Reforge still requires

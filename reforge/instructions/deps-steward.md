@@ -2,12 +2,15 @@
 
 Read by the `toolchain` area's `deps-steward` entry. It adds to the `deps-steward` role for pull requests in spigell/my-images; the role's own procedure covers the rest. The coder and the reviewer of a task do not read this file, so copy the rules that apply into the task's Details.
 
-## 1. Only built pull requests
+## 1. Only pull requests with a build
 
 Merging to `main` in my-images builds and publishes the image and starts the builds that depend on it. That is expected here and is not a deploy: nothing runs the new image until another repository takes it.
 
-- A pull request counts as built only when a check run that builds each image it changes succeeded on its head commit. The GitGuardian check is not a build.
-- Brief nothing for a pull request that is not built. List it in the summary as `not built`. A failed build is a normal update task: the new version needs a code change.
+Look at the check runs that build the images the pull request changes, on its head commit. The GitGuardian check is not a build.
+
+- **Every changed image built:** brief it by the role's procedure.
+- **A build failed:** brief an update task; the new version needs a code change.
+- **No build ran for a changed image, or it is still running:** brief nothing and list it in the summary as `not built`.
 
 ### The 7-day wait
 

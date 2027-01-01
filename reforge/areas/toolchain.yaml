@@ -2,8 +2,8 @@
 # build and dependency tooling of the spigell account. spigell/my-renovate
 # (the shared Renovate config and the central runner), spigell/my-images (the
 # container images) and spigell/my-shared-workflows (the reusable GitHub
-# workflows). Work arrives as GitHub issues on the Tech Board (the github block
-# below) and as focuses to one entry. The area uses no ideas.
+# workflows). Work arrives as focuses to one entry, and later as GitHub issues
+# on the Tech Board (the github block below), once the area has a generalist. The area uses no ideas.
 #
 # Approved by the operator on 2027-01-01. It replaced the minimal renovate
 # area, whose seed was removed with the change that added this one.
@@ -12,7 +12,8 @@
 # reforge/roles/owner.yaml), with these operator decisions of 2027-01-01:
 # - Ideas are being removed (my-reforge-tasks #758), so no entry sends one.
 #   idea-refiner stays only because Reforge still requires the entry, and it is
-#   off. A later migration replaces it and issue-refiner with one generalist.
+#   off. issue-refiner is off too. A later migration replaces both with one
+#   generalist, which takes the area's GitHub issues; until then they wait.
 # - The area is a supplier, so no entry messages another area. Entries of this
 #   area hand work to each other.
 # - issue-refiner drafts only coder, reviewer and researcher steps.
@@ -80,10 +81,11 @@ schedules:
       goal: Required by Reforge and switched off; the area uses GitHub issues
 
   - id: issue-refiner
-    # Hourly: a fire with no ready GitHub issue creates no task.
+    # Off (operator, 2027-01-01): the generalist of my-reforge-tasks #758 will
+    # take the area's GitHub issues. Until then an issue moved to Next waits.
     cron: '5 * * * *'
     timezone: UTC
-    enabled: true
+    enabled: false
     auto_queue: true
     allow:
       # Also the repositories whose issues the area takes.
@@ -222,7 +224,7 @@ schedules:
             The area's repositories: spigell/my-renovate (the shared Renovate config default.json and presets/, the central runner in .github/workflows/, and reforge/), spigell/my-images (the container images and their publish workflows) and spigell/my-shared-workflows (the reusable workflows and composite actions). Agent instructions also live in each repository's reforge/instructions/, as plain files the area notes point to. reforge/roles/ of spigell/my-renovate holds renovate-updater and renovate-pin-reviewer, which every area's deps-steward runs: a change there reaches every area.
             This area replaced the `renovate` area (operator, 2027-01-01). Never brief a change to another area's entries.
             Send no idea: ideas are being removed (operator, 2027-01-01). Where your role says to send the area an idea, ask the operator a question instead and propose a GitHub issue. Small work goes to toolchain/kaizen as a handoff, dependency findings to toolchain/deps-steward and security findings to toolchain/security-guard. deps-steward is disabled until spigell/my-images builds its pull requests: until then keep its findings in your state note, and neither hand it work nor fire it.
-            Operator decisions of 2027-01-01, not migrations to brief: idea-refiner is off and stays off; issue-refiner and the github block take the area's work from GitHub; deps-steward is disabled; no entry sends an idea or messages another area; the move to a generalist (my-reforge-tasks #758) comes later and is the operator's. List them under Target model gaps with the reason "operator decision"; change one only after an Approve to your question.
+            Operator decisions of 2027-01-01, not migrations to brief: idea-refiner and issue-refiner are off and stay off, so GitHub issues wait for the generalist; deps-steward is disabled; no entry sends an idea or messages another area; the move to a generalist (my-reforge-tasks #758) comes later and is the operator's. List them under Target model gaps with the reason "operator decision"; change one only after an Approve to your question.
             Report title: "Toolchain, <the window's last day, YYYY-MM-DD>".
             Question format, to the operator: messages: [{"to": "operator", "kind": "question", "title": "<one line>", "body": "<the question and its evidence; for a change requiring approval, name the exact file and before/after text or value>", "options": ["<2 to 4 short answers, up to 40 characters each; [\"Approve\", \"Decline\"] for a change requiring approval; leave options out for a free answer>"], "key": "toolchain-owner:<short-slug>"}]
 
