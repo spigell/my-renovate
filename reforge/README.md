@@ -18,12 +18,13 @@ repository.
 
   | Entry | Cron | Enabled | `allow.messages` |
   | --- | --- | --- | --- |
-  | `idea-refiner` | `*/10 * * * *` UTC | yes | `toolchain` |
+  | `issue-refiner` | `5 * * * *` UTC | yes | none |
+  | `idea-refiner` | `*/10 * * * *` UTC | no | none |
   | `housekeeping` | `20 */6 * * *` UTC | yes | `operator` |
-  | `owner` | `0 7 * * *` Asia/Bangkok | yes | `operator` |
-  | `deps-steward` | `0 5 * * *` UTC | no | `operator`, `toolchain` |
+  | `owner` | `0 7 * * *` Asia/Bangkok | yes | `operator`, `toolchain/kaizen`, `toolchain/deps-steward`, `toolchain/security-guard` |
+  | `deps-steward` | `0 5 * * *` UTC | no | `operator` |
   | `security-guard` | `50 4 */3 * *` UTC | yes | none |
-  | `kaizen` | `0 9 * * *` UTC | yes | `operator` |
+  | `kaizen` | `0 9 * * *` UTC | yes | `operator`, `toolchain/owner` |
 
   The area is a supplier (operator, 2027-01-01): it publishes images, presets
   and workflows with clear versions and release notes, and does not track,
@@ -31,19 +32,28 @@ repository.
   update through its own Renovate pull request, and its own area adapts the
   code. A retired image stops being built, and its published versions stay.
   my-images does not yet give each build its own version or write release
-  notes; that is work for the area's first ideas.
+  notes; that is work for the area's first issues.
 
-  The operator has not yet decided on handoffs between the entries, so none
-  are allowed. Work too big for kaizen is a question to the operator.
-  Ideas from other areas wait for the operator's Accept. The owner may fire `kaizen`, `deps-steward` and `security-guard`.
+  **Giving it work.** Open an issue in one of the three repositories, put it on
+  the Tech Board with Area `toolchain`, assign it to `ik-gemini-bot` and move it
+  to Next. `issue-refiner` turns it into a task, sub-issues or a question, and
+  the last pull request closes it. Unassign the bot or move the card back to
+  Inbox or Backlog to take it back (my-reforge-tasks
+  `docs/proposals/github-issue-intake.md`). For work one entry covers, send that
+  entry a focus.
+
+  The area uses no ideas, because they are being removed (my-reforge-tasks
+  #758). `idea-refiner` stays, switched off, only because Reforge still requires
+  the entry; a later migration replaces both refiners with one generalist. Work
+  too big for kaizen is a question to the operator. The owner may fire `kaizen`, `deps-steward` and `security-guard`.
   `deps-steward` stays off until my-images builds its Renovate pull requests:
   its publish workflows ignore `renovate/**` and none runs on `pull_request`,
   so an update task would merge an unbuilt image. The area deploys nothing.
   Shared presets for other areas: a dependency steward adopts only new
   dependencies. A built-in manager needs nothing, a form an opt-in preset
   already reads gets a `# renovate:` comment and the preset in `extends`, and
-  any other form comes to this area as an idea asking for a shared,
-  annotation-driven preset. Stewards never write custom managers or regexes in
+  any other form needs a shared, annotation-driven preset here, which the
+  operator asks for with a GitHub issue. Stewards never write custom managers or regexes in
   their own repositories.
 - `instructions/`: agent procedures as plain files, which the `toolchain` area's
   notes point to. Seed sync ignores them.
