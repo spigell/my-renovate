@@ -123,7 +123,7 @@ schedules:
       goal: Brief the GitHub issues handed to the toolchain area into tasks, sub-issues or questions
 
   - id: housekeeping
-    cron: '20 */6 * * *'
+    cron: '50 */6 * * *'
     timezone: UTC
     enabled: true
     # Must stay true: the debrief waits for the brief's debug tasks, and drafts
