@@ -72,6 +72,12 @@
       "enabled": false
     },
     {
+      "description": "policy: Our images with ordered builds: <version>-r<number> is newer than <version>-latest and than a lower number, so Renovate moves a -latest pin to it and sees every rebuild. Commit tags are ignored. Add an image here once its workflow publishes -r tags",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/spigell/agy-workbench"],
+      "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?:latest|r(?<build>\\d+))$"
+    },
+    {
       "description": "policy: Keep Python below 3.14. A pattern, because a range never matches an image tag with a suffix (3.13.18-slim) and would stop its updates",
       "matchPackageNames": ["python"],
       "allowedVersions": "/^3\\.(?:[0-9]|1[0-3])(?:[.-]|$)/",
