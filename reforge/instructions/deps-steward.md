@@ -54,7 +54,7 @@ Order the tasks of a run from the bottom of this table to the top. Brief at most
 | `neurosnap/zmx` | A `zmx-binary` update (section 2 order) |
 | `abandoned-agent-workbenches` (Qwen, Gemini, Jules, spec-kit) | Brief nothing until the operator decides which of these images to retire. spec-kit is installed in `universal-workbench`, so this group rebuilds everything |
 
-`mcp-proxy` and `mcp-shell` are held back in `renovate.json` and upgraded only on the operator's request.
+`mcp-proxy` and `mcp-shell` are held back in `renovate.json` and upgraded only on the operator's request. Talos and Kubernetes are versions only the operator raises, in `presets/platform-versions.json`.
 
 ## 5. What users of the image must know
 
