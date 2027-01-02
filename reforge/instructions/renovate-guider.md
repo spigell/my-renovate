@@ -46,8 +46,14 @@ To test Renovate against a specific target repository (e.g., `/spigell-reforge-a
    Use the `renovate-version` from `.github/workflows/renovate.yaml` in my-renovate, the same pin `npm run validate` reads; never an unpinned or self-chosen release:
    ```bash
    version=$(curl -fsSL https://raw.githubusercontent.com/spigell/my-renovate/main/.github/workflows/renovate.yaml | sed -n 's/^[[:space:]]*renovate-version:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' | head -n 1)
-   LOG_LEVEL=debug npm exec --yes --package "renovate@${version}" -- renovate --platform=local --dry-run=full --print-config=true
+   if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+     LOG_LEVEL=debug npm exec --yes --package "renovate@${version}" -- renovate --platform=local --dry-run=full --print-config=true
+   else
+     echo "cannot read renovate-version; not running an unpinned Renovate" >&2
+     false
+   fi
    ```
+   If the version cannot be read, stop and fix that first; an empty version would make npm resolve `renovate@` to the newest release.
 
 4. **Restore the `extends` configuration:**
    After a successful local check, remove the temporarily inlined rules and ensure the repository's `renovate.json` includes the central config for hosted execution:
