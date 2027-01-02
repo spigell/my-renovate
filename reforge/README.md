@@ -30,8 +30,8 @@ repository.
   message or edit the repositories that use them. Each of those takes an
   update through its own Renovate pull request, and its own area adapts the
   code. A retired image stops being built, and its published versions stay.
-  my-images does not yet give each build its own version or write release
-  notes; that is work for the area's first issues.
+  my-images gives each build an ordered `<version>-r<number>` tag and publishes
+  per-build GitHub release notes; see [supplier instructions](instructions/supplier.md).
 
   **Giving it work.** For work one entry covers, send that entry a focus. Other
   work is a focus to `toolchain/generalist`, or a GitHub issue in one of the three
