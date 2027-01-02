@@ -66,7 +66,7 @@
       "groupName": "{{{depName}}}"
     },
     {
-      "description": "Keep golang Dockerfile updates disabled because annotated ARGs manage Go image tags separately from Go toolchain versions, and the Dockerfile manager also expands ARG-backed FROM images; source: https://github.com/spigell/my-images/pull/383; still needed by my-images universal-workbench-docker/Dockerfile (checked 2026-12-20); review after: 2027-01-20",
+      "description": "Keep golang Dockerfile updates disabled while my-images/universal-workbench-docker/Dockerfile manages its Go image tag through an annotated ARG used in FROM; Renovate's Dockerfile manager also expands that ARG and would duplicate the update; source: https://github.com/spigell/my-images/pull/383; review after: 2027-02-02",
       "matchManagers": ["dockerfile"],
       "matchPackageNames": ["golang"],
       "enabled": false
