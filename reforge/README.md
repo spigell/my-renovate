@@ -44,9 +44,9 @@ repository.
   #758). `idea-refiner` stays, switched off, only because Reforge still requires
   the entry; a later migration replaces both refiners with one generalist. Work
   too big for kaizen is a question to the operator. The owner may fire `kaizen`, `deps-steward` and `security-guard`.
-  `deps-steward` stays off until my-images builds its Renovate pull requests:
-  its publish workflows ignore `renovate/**` and none runs on `pull_request`,
-  so an update task would merge an unbuilt image. The area deploys nothing.
+  `deps-steward` stays off by the operator's 2027-01-01 decision. my-images
+  now builds pull requests (spigell/my-images #486); enabling the steward
+  needs a new operator decision. The area deploys nothing.
   Shared presets for other areas: a dependency steward adopts only new
   dependencies. A built-in manager needs nothing, a form an opt-in preset
   already reads gets a `# renovate:` comment and the preset in `extends`, and
