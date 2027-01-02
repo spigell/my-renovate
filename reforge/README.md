@@ -20,7 +20,7 @@ repository.
   | --- | --- | --- | --- |
   | `issue-refiner` | `5 * * * *` UTC | no | none |
   | `idea-refiner` | `*/10 * * * *` UTC | no | none |
-  | `housekeeping` | `20 */6 * * *` UTC | yes | `operator` |
+  | `housekeeping` | `50 */6 * * *` UTC | yes | `operator` |
   | `owner` | `0 7 * * *` Asia/Bangkok | yes | `operator`, `toolchain/kaizen`, `toolchain/deps-steward`, `toolchain/security-guard` |
   | `deps-steward` | `0 5 * * *` UTC | no | `operator` |
   | `security-guard` | `50 4 */3 * *` UTC | yes | none |
