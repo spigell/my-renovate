@@ -143,8 +143,9 @@ never matches an image tag with a suffix, such as `26.15.1-bookworm-slim`.
 Version limits for Pulumi and for the tools our images and CI install.
 
 - **Pulumi** (the CLI, the core SDKs and the `pulumi-workbench` image) is raised
-  only by the operator. Every repository with a Pulumi program extends this
-  preset, the public `pulumi-talos-cluster` included. Provider packages such as
+  only by the operator. Every repository that has a Pulumi program or pins that
+  image extends this preset, the public `pulumi-talos-cluster` included:
+  `default.json` holds no Pulumi limit. Provider packages such as
   `@pulumi/kubernetes` are not limited.
 - **golangci-lint** is set by several repositories and raised only by the
   operator.
