@@ -54,7 +54,7 @@ Order the tasks of a run from the bottom of this table to the top. Brief at most
 | `neurosnap/zmx` | A `zmx-binary` update (section 2 order) |
 | `abandoned-agent-workbenches` (Qwen, Gemini, Jules, spec-kit) | Brief nothing until the operator decides which of these images to retire. spec-kit is installed in `universal-workbench`, so this group rebuilds everything |
 
-`mcp-proxy` and `mcp-shell` are held back in `presets/tool-versions.json` and upgraded only on the operator's request. golangci-lint there, and Node.js and Go in `presets/language-versions.json`, are raised by the operator only. The other limits in `presets/tool-versions.json` are pins: review them as the role says, and change them there, never in spigell/my-images. Talos and Kubernetes are versions only the operator raises, in `presets/platform-versions.json`.
+`mcp-proxy` and `mcp-shell` are held back in `presets/tool-versions.json` and upgraded only on the operator's request. Pulumi and golangci-lint there, and Node.js and Go in `presets/language-versions.json`, are raised by the operator only. The other limits in `presets/tool-versions.json` are pins: review them as the role says, and change them there, never in spigell/my-images. Talos and Kubernetes are versions only the operator raises, in `presets/platform-versions.json`.
 
 ## 5. What users of the image must know
 
