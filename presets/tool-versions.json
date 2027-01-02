@@ -3,7 +3,7 @@
   "description": "Version limits for Pulumi and for the tools our images and CI install. Opt-in: a repository that uses Pulumi or sets one of these versions extends this preset, so each limit is set once.",
   "packageRules": [
     {
-      "description": "Keep the Pulumi CLI and core SDKs (Go, npm, Python) on the manually approved version 3.267.0, already merged in pulumi-talos-cluster, and update them together in a pull request of their own; source: https://github.com/spigell/pulumi-talos-cluster/pull/63; review after: 2027-01-10",
+      "description": "Keep the Pulumi CLI and core SDKs (Go, npm, Python) on 3.283.0, the newest release at least 7 days old when the operator moved this pin on 2027-01-02, and update them together in a pull request of their own; source: https://github.com/spigell/my-renovate/issues/85; review after: 2027-02-02",
       "matchDepNames": [
         "pulumi/pulumi",
         "@pulumi/pulumi",
@@ -12,12 +12,12 @@
         "pulumi"
       ],
       "groupName": "pulumi",
-      "allowedVersions": "<=3.267.0"
+      "allowedVersions": "<=3.283.0"
     },
     {
-      "description": "Keep the Pulumi workbench image on builds of the approved version 3.267.0 or earlier; source: https://github.com/spigell/pulumi-talos-cluster/pull/63; review after: 2027-01-10",
+      "description": "Keep the Pulumi workbench image on builds of 3.283.0 or earlier, the version the operator moved the Pulumi pin to on 2027-01-02; source: https://github.com/spigell/my-renovate/issues/85; review after: 2027-02-02",
       "matchPackageNames": ["ghcr.io/spigell/pulumi-workbench"],
-      "allowedVersions": "/^3\\.(?:(?:[0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-5][0-9]|26[0-6])\\.[0-9]+|267\\.0)-(?:latest|r[0-9]+)$/"
+      "allowedVersions": "/^3\\.(?:(?:[0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-7][0-9]|28[0-2])\\.[0-9]+|283\\.0)-(?:latest|r[0-9]+)$/"
     },
     {
       "description": "policy: Operator sets the golangci-lint version, so images and CI report the same findings",
