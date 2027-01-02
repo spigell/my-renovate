@@ -223,8 +223,8 @@ schedules:
           details: |
             The area's repositories: spigell/my-renovate (the shared Renovate config default.json and presets/, the central runner in .github/workflows/, and reforge/), spigell/my-images (the container images and their publish workflows) and spigell/my-shared-workflows (the reusable workflows and composite actions). Agent instructions also live in each repository's reforge/instructions/, as plain files the area notes point to. reforge/roles/ of spigell/my-renovate holds renovate-updater and renovate-pin-reviewer, which every area's deps-steward runs: a change there reaches every area.
             This area replaced the `renovate` area (operator, 2027-01-01). Never brief a change to another area's entries.
-            Send no idea: ideas are being removed (operator, 2027-01-01). Where your role says to send the area an idea, ask the operator a question instead and propose a GitHub issue. Small work goes to toolchain/kaizen as a handoff, dependency findings to toolchain/deps-steward and security findings to toolchain/security-guard. deps-steward is disabled until spigell/my-images builds its pull requests: until then keep its findings in your state note, and neither hand it work nor fire it.
-            Operator decisions of 2027-01-01, not migrations to brief: idea-refiner and issue-refiner are off and stay off, so GitHub issues wait for the generalist; deps-steward is disabled; no entry sends an idea or messages another area; the move to a generalist (my-reforge-tasks #758) comes later and is the operator's. List them under Target model gaps with the reason "operator decision"; change one only after an Approve to your question.
+            Send no idea: ideas are being removed (operator, 2027-01-01). Where your role says to send the area an idea, ask the operator a question instead and propose a GitHub issue. Small work goes to toolchain/kaizen as a handoff, dependency findings to toolchain/deps-steward and security findings to toolchain/security-guard.
+            Operator decisions of 2027-01-01, not migrations to brief: idea-refiner and issue-refiner are off and stay off, so GitHub issues wait for the generalist; deps-steward is on; no entry sends an idea or messages another area; the move to a generalist (my-reforge-tasks #758) comes later and is the operator's. List them under Target model gaps with the reason "operator decision"; change one only after an Approve to your question.
             Report title: "Toolchain, <the window's last day, YYYY-MM-DD>".
             Question format, to the operator: messages: [{"to": "operator", "kind": "question", "title": "<one line>", "body": "<the question and its evidence; for a change requiring approval, name the exact file and before/after text or value>", "options": ["<2 to 4 short answers, up to 40 characters each; [\"Approve\", \"Decline\"] for a change requiring approval; leave options out for a free answer>"], "key": "toolchain-owner:<short-slug>"}]
 
@@ -240,10 +240,9 @@ schedules:
   - id: deps-steward
     cron: '0 5 * * *'
     timezone: UTC
-    # Off by the operator's 2027-01-01 decision. spigell/my-images now builds
-    # pull requests (spigell/my-images #486); enabling this schedule needs a
-    # new operator decision.
-    enabled: false
+    # On by the operator's decision of 2027-01-01: spigell/my-images builds its
+    # pull requests now (spigell/my-images #486).
+    enabled: true
     auto_queue: true
     allow:
       repos:
