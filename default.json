@@ -72,10 +72,47 @@
       "enabled": false
     },
     {
-      "description": "policy: Our images with ordered builds: <version>-r<number> is newer than <version>-latest and than a lower number, so Renovate moves a -latest pin to it and sees every rebuild. Commit tags are ignored. Add an image here once its workflow publishes -r tags",
+      "description": "policy: Images built by my-images use ordered builds: <version>-r<number> follows <version>-latest and lower build numbers; commit tags are ignored",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/spigell/agy-workbench", "ghcr.io/spigell/claude-code-workbench"],
+      "matchPackageNames": [
+        "ghcr.io/spigell/agent-usage-proxy",
+        "ghcr.io/spigell/agy-workbench",
+        "ghcr.io/spigell/anki-desktop-docker",
+        "ghcr.io/spigell/ansible-mcp-server",
+        "ghcr.io/spigell/aws-mcp-server",
+        "ghcr.io/spigell/claude-cache-keeper",
+        "ghcr.io/spigell/claude-code-workbench",
+        "ghcr.io/spigell/codex-binary",
+        "ghcr.io/spigell/codex-github-runner",
+        "ghcr.io/spigell/codex-workbench",
+        "ghcr.io/spigell/debug-sre-workbench",
+        "ghcr.io/spigell/github-mcp-server",
+        "ghcr.io/spigell/google-gemini-github-runner",
+        "ghcr.io/spigell/google-gemini-workbench",
+        "ghcr.io/spigell/google-jules-workbench",
+        "ghcr.io/spigell/mcp-google-service",
+        "ghcr.io/spigell/notebooklm-mcp",
+        "ghcr.io/spigell/openssh-server",
+        "ghcr.io/spigell/pulumi-talos-cluster-workbench",
+        "ghcr.io/spigell/pulumi-workbench",
+        "ghcr.io/spigell/qwen-workbench",
+        "ghcr.io/spigell/spigell-gemini-github-runner",
+        "ghcr.io/spigell/spigell-gemini-workbench",
+        "ghcr.io/spigell/tavily-mcp",
+        "ghcr.io/spigell/tenv-workbench",
+        "ghcr.io/spigell/universal-workbench",
+        "ghcr.io/spigell/zmx-binary"
+      ],
       "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?:latest|r(?<build>\\d+))$"
+    },
+    {
+      "description": "policy: Open and update plain image rebuilds only on Monday before 07:00 Asia/Bangkok",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/spigell/agent-usage-proxy", "ghcr.io/spigell/agy-workbench", "ghcr.io/spigell/anki-desktop-docker", "ghcr.io/spigell/ansible-mcp-server", "ghcr.io/spigell/aws-mcp-server", "ghcr.io/spigell/claude-cache-keeper", "ghcr.io/spigell/claude-code-workbench", "ghcr.io/spigell/codex-binary", "ghcr.io/spigell/codex-github-runner", "ghcr.io/spigell/codex-workbench", "ghcr.io/spigell/debug-sre-workbench", "ghcr.io/spigell/github-mcp-server", "ghcr.io/spigell/google-gemini-github-runner", "ghcr.io/spigell/google-gemini-workbench", "ghcr.io/spigell/google-jules-workbench", "ghcr.io/spigell/mcp-google-service", "ghcr.io/spigell/notebooklm-mcp", "ghcr.io/spigell/openssh-server", "ghcr.io/spigell/pulumi-talos-cluster-workbench", "ghcr.io/spigell/pulumi-workbench", "ghcr.io/spigell/qwen-workbench", "ghcr.io/spigell/spigell-gemini-github-runner", "ghcr.io/spigell/spigell-gemini-workbench", "ghcr.io/spigell/tavily-mcp", "ghcr.io/spigell/tenv-workbench", "ghcr.io/spigell/universal-workbench", "ghcr.io/spigell/zmx-binary"],
+      "matchJsonata": ["$exists(currentVersion) and $exists(newVersion) and $match(currentVersion, /-r[0-9]+$/) and $match(newVersion, /-r[0-9]+$/) and $replace(currentVersion, /-r[0-9]+$/, '') = $replace(newVersion, /-r[0-9]+$/, '')"],
+      "schedule": ["* 0-6 * * 1"],
+      "timezone": "Asia/Bangkok",
+      "updateNotScheduled": false
     },
     {
       "description": "policy: Keep Python below 3.14. A pattern, because a range never matches an image tag with a suffix (3.13.18-slim) and would stop its updates",
@@ -89,16 +126,21 @@
       "allowedVersions": "/^24\\.04(?:[.-]|$)/"
     },
     {
-      "description": "Keep the Pulumi CLI, workbench image and core SDKs (Go, npm, Python) on the manually approved version 3.267.0, already merged in pulumi-talos-cluster; source: https://github.com/spigell/pulumi-talos-cluster/pull/63; review after: 2027-01-10",
+      "description": "Keep the Pulumi CLI and core SDKs (Go, npm, Python) on the manually approved version 3.267.0, already merged in pulumi-talos-cluster, and update them together in a pull request of their own; source: https://github.com/spigell/pulumi-talos-cluster/pull/63; review after: 2027-01-10",
       "matchDepNames": [
         "pulumi/pulumi",
         "@pulumi/pulumi",
-        "ghcr.io/spigell/pulumi-workbench",
         "github.com/pulumi/pulumi/sdk/v3",
         "github.com/pulumi/pulumi/pkg/v3",
         "pulumi"
       ],
+      "groupName": "pulumi",
       "allowedVersions": "<=3.267.0"
+    },
+    {
+      "description": "Keep the Pulumi workbench image on builds of the approved version 3.267.0 or earlier; source: https://github.com/spigell/pulumi-talos-cluster/pull/63; review after: 2027-01-10",
+      "matchPackageNames": ["ghcr.io/spigell/pulumi-workbench"],
+      "allowedVersions": "/^3\\.(?:(?:[0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-5][0-9]|26[0-6])\\.[0-9]+|267\\.0)-(?:latest|r[0-9]+)$/"
     }
   ]
 }
