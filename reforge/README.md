@@ -22,7 +22,7 @@ repository.
   | `idea-refiner` | `*/10 * * * *` UTC | no | none |
   | `housekeeping` | `50 */6 * * *` UTC | yes | `operator` |
   | `owner` | `0 7 * * *` Asia/Bangkok | yes | `operator`, `toolchain/kaizen`, `toolchain/deps-steward`, `toolchain/security-guard` |
-  | `deps-steward` | `0 5 * * *` UTC | no | `operator` |
+  | `deps-steward` | `0 5 * * *` UTC | yes | `operator` |
   | `security-guard` | `50 4 */3 * *` UTC | yes | none |
   | `kaizen` | `0 9 * * *` UTC | yes | `operator`, `toolchain/owner` |
 
@@ -44,9 +44,9 @@ repository.
   #758). `idea-refiner` stays, switched off, only because Reforge still requires
   the entry; a later migration replaces both refiners with one generalist. Work
   too big for kaizen is a question to the operator. The owner may fire `kaizen`, `deps-steward` and `security-guard`.
-  `deps-steward` stays off by the operator's 2027-01-01 decision. my-images
-  now builds pull requests (spigell/my-images #486); enabling the steward
-  needs a new operator decision. The area deploys nothing.
+  `deps-steward` is on by the operator's decision of 2027-01-01, because
+  my-images now builds its pull requests (spigell/my-images #486). The area
+  deploys nothing.
   Shared presets for other areas: a dependency steward adopts only new
   dependencies. A built-in manager needs nothing, a form an opt-in preset
   already reads gets a `# renovate:` comment and the preset in `extends`, and
