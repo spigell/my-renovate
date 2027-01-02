@@ -18,13 +18,12 @@ repository.
 
   | Entry | Cron | Enabled | `allow.messages` |
   | --- | --- | --- | --- |
-  | `issue-refiner` | `5 * * * *` UTC | no | none |
-  | `idea-refiner` | `*/10 * * * *` UTC | no | none |
+  | `generalist` | `*/10 * * * *` UTC | yes | `operator`, `toolchain/owner`, `toolchain/kaizen`, `toolchain/deps-steward`, `toolchain/security-guard` |
   | `housekeeping` | `50 */6 * * *` UTC | yes | `operator` |
-  | `owner` | `0 7 * * *` Asia/Bangkok | yes | `operator`, `toolchain/kaizen`, `toolchain/deps-steward`, `toolchain/security-guard` |
-  | `deps-steward` | `0 5 * * *` UTC | yes | `operator` |
+  | `owner` | `0 7 * * *` Asia/Bangkok | yes | `operator`, `toolchain/generalist`, `toolchain/kaizen`, `toolchain/deps-steward`, `toolchain/security-guard` |
+  | `deps-steward` | `0 5 * * *` UTC | yes | `operator`, `toolchain/generalist` |
   | `security-guard` | `50 4 */3 * *` UTC | yes | none |
-  | `kaizen` | `0 9 * * *` UTC | yes | `operator`, `toolchain/owner` |
+  | `kaizen` | `0 9 * * *` UTC | yes | `operator`, `toolchain/generalist`, `toolchain/owner` |
 
   The area is a supplier (operator, 2027-01-01): it publishes images, presets
   and workflows with clear versions and release notes, and does not track,
@@ -35,15 +34,13 @@ repository.
   notes; that is work for the area's first issues.
 
   **Giving it work.** For work one entry covers, send that entry a focus. Other
-  work is a GitHub issue in one of the three repositories, on the Tech Board
-  with Area `toolchain`, assigned to `ik-gemini-bot` and in Next. Issues wait
-  there for now: `issue-refiner` is off, and the area's generalist will take
-  them (my-reforge-tasks #758 and `docs/proposals/github-issue-intake.md`).
+  work is a focus to `toolchain/generalist`, or a GitHub issue in one of the three
+  repositories, on the Tech Board with Area `toolchain`, assigned to
+  `ik-gemini-bot` and in Next, which becomes such a focus (my-reforge-tasks
+  `docs/proposals/area-generalist.md`). Another area's request to
+  `toolchain/generalist` waits for the operator's Accept.
 
-  The area uses no ideas, because they are being removed (my-reforge-tasks
-  #758). `idea-refiner` stays, switched off, only because Reforge still requires
-  the entry; a later migration replaces both refiners with one generalist. Work
-  too big for kaizen is a question to the operator. The owner may fire `kaizen`, `deps-steward` and `security-guard`.
+  Work too big for kaizen goes to the generalist as a request. The owner may fire `kaizen`, `deps-steward` and `security-guard`.
   `deps-steward` is on by the operator's decision of 2027-01-01, because
   my-images now builds its pull requests (spigell/my-images #486). The area
   deploys nothing.
