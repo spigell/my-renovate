@@ -96,6 +96,24 @@ Adds a regex manager for version keys in YAML files under `.github/workflows`
 and `.github/actions`. Keys such as `tool_version` and `cli-version` are
 supported when the value includes a `renovate:` annotation.
 
+### `config-image-managers`
+
+Tracks container images in Pulumi stack configs (`Pulumi.<stack>.yaml`) and in
+Ansible `host_vars`, `group_vars`, role `defaults` and `vars`, `playbooks` and
+`molecule` files. It reads every key that ends in `image` when the line carries
+the comment:
+
+```yaml
+image: ghcr.io/spigell/agy-workbench:1.6.4-r164@sha256:<digest> # renovate: datasource=docker depName=ghcr.io/spigell/agy-workbench
+```
+
+- The digest is optional. `packageName=` and `versioning=` may follow `depName`,
+  in this order.
+- An image without the comment is not tracked. Leave it out for images that a
+  cluster builds into its own registry, because Renovate cannot read them.
+- It replaces a repository's own `customManagers` entry for these files: add the
+  comments, add the preset and remove the entry in one pull request.
+
 ### `platform-versions`
 
 Sets the shared Talos and Kubernetes versions (`allowedVersions` with

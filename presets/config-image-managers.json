@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Tracks annotated container images in Pulumi stack configs and Ansible variables and playbooks. An image without the renovate comment is not tracked.",
+  "customManagers": [
+    {
+      "description": "Annotated image in a YAML config: <key>image: <name>:<tag>[@<digest>] # renovate: datasource=docker depName=<name>",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)Pulumi\\.[^/]+\\.ya?ml$/",
+        "/(^|/)(?:host_vars|group_vars)/.+\\.ya?ml$/",
+        "/(^|/)roles/[^/]+/(?:defaults|vars)/.+\\.ya?ml$/",
+        "/(^|/)playbooks/.+\\.ya?ml$/",
+        "/(^|/)molecule/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*(?:-[ \\t]+)?[\\w.:-]*[iI]mage[ \\t]*:[ \\t]*(?:&\\S+[ \\t]+)?[\"']?[^\"'\\s@#]+:(?<currentValue>[^@\"'\\s:/#]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?[\"']?[ \\t]+#[ \\t]*renovate:[ \\t]+datasource=(?<datasource>[^\\s]+)[ \\t]+depName=(?<depName>[^\\s]+)(?:[ \\t]+packageName=(?<packageName>[^\\s]+))?(?:[ \\t]+versioning=(?<versioning>[^\\s]+))?"
+      ]
+    }
+  ]
+}
