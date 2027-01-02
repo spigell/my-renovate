@@ -34,7 +34,7 @@ Renovate does not wait for every source. Check the release date yourself, and le
 
 The `repository_dispatch` types in `.github/workflows/` are the source of this table. When they differ, follow the workflows and name the difference in the summary.
 
-Order the tasks of a run from the bottom of this table to the top. Brief at most one update of `zmx-binary` or `universal-workbench` a run, as its last task, and none while an earlier one is open or its dependent builds are still running or failed.
+Order the tasks of a run from the bottom of this table to the top. Brief at most one update of `zmx-binary` or `universal-workbench` a run, as its last task. An open update to the same image does not by itself block briefing or merging a ready update; a small ready update may precede an older, larger one. Merge updates that rebuild the same image sequentially: the next merge waits until the dependent builds on `main` from the previous merge pass. Running or failed dependent builds still hold the next merge. Copy this rule into applicable update-task Details, and never use an open PR alone as a `Stop if`.
 
 ## 3. The image's version
 
