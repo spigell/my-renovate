@@ -240,11 +240,9 @@ schedules:
   - id: deps-steward
     cron: '0 5 * * *'
     timezone: UTC
-    # Off until spigell/my-images builds its Renovate pull requests: every
-    # publish workflow there ignores pushes to renovate/** and none runs on
-    # pull_request, so those pull requests have no build check, and the
-    # steward's update tasks would merge unbuilt images. Turn it on once pull
-    # requests there are built.
+    # Off by the operator's 2027-01-01 decision. spigell/my-images now builds
+    # pull requests (spigell/my-images #486); enabling this schedule needs a
+    # new operator decision.
     enabled: false
     auto_queue: true
     allow:
